@@ -8,11 +8,12 @@ appears. Guess the movie.
 1. Pick a **genre** (Action, Sci-Fi, Animation, Horror, Comedy, Drama, Fantasy,
    Thriller) or a **studio** (Pixar, Studio Ghibli, Marvel, Disney, DreamWorks,
    A24, Warner Bros).
-2. Type a timestamp like `00:42:17` (or `42:17`), drag the slider, or jump to
+2. Type a timestamp like `00:42:17` (or `42:17`, or `1hr 30min`), drag the slider, or jump to
    Early / Middle / Late. The frame from that moment appears. Each round has
    3 frames to find — early, middle and late in the film.
 3. Guess the movie. Casual mode gives 4 choices; Cinephile mode makes you
-   type the title (typos and the US/UK Harry Potter title both count).
+   type the title (typos and the US/UK Harry Potter title both count) — as
+   you type, the closest titles are suggested, so a typo still finds the film.
 4. Hints (year, director, runtime) cost points. You get 3 guesses and
    60 seconds per round.
 
