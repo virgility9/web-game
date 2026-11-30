@@ -23,10 +23,10 @@ your device.
 
 ## The films
 
-42 movies, 3 verified stills each (126 frames), with title, year, director
+2,792 movies, 3 stills each (8,376 frames), with title, year, director
 and runtime checked against TMDB on 30 Nov 2026. Frames are TMDB backdrops
 served from `image.tmdb.org` — no API key is needed at runtime, and none is
-shipped in the site.
+shipped in the site. Every film has real stills — no posters or placeholders.
 
 ## Deploy
 
@@ -53,8 +53,13 @@ Deploy from branch.
 - `index.html` — the whole game (markup, styles, logic, movie data)
 - `movies.json` — the source movie data (title, year, director, runtime,
   genres, studios, 3 frame URLs per film)
-- `fetch_data.py` — the script that built `movies.json` from TMDB
-  (needs a `TMDB_API_KEY` env var to re-run; not needed to deploy)
+- `fetch_data.py` — the script that built the original 42-film
+  `movies_curated.json` from TMDB (needs a `TMDB_API_KEY` env var to re-run;
+  not needed to deploy)
+- `fetch_bulk.py` — the script that expanded the library to 2,792 films
+  from TMDB (same env var; resumes from `movies_bulk.json`)
+- `build_site.py` — merges the curated + bulk libraries into `movies.json`
+  and injects them into `index.html`
 
 ## Notes
 
