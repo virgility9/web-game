@@ -10,7 +10,7 @@ appears. Guess the movie.
    A24, Warner Bros).
 2. Type a timestamp like `00:42:17` (or `42:17`, or `1hr 30min`), drag the slider, or jump to
    Early / Middle / Late. The frame from that moment appears. Each round has
-   3 frames to find — early, middle and late in the film.
+   2 or 3 frames to find — early, middle and late in the film.
 3. Guess the movie. Casual mode gives 4 choices; Cinephile mode makes you
    type the title (typos and the US/UK Harry Potter title both count) — as
    you type, the closest titles are suggested, so a typo still finds the film.
@@ -24,10 +24,19 @@ your device.
 
 ## The films
 
-2,792 movies, 3 stills each (8,376 frames), with title, year, director
-and runtime checked against TMDB on 30 Nov 2026. Frames are TMDB backdrops
-served from `image.tmdb.org` — no API key is needed at runtime, and none is
-shipped in the site. Every film has real stills — no posters or placeholders.
+937 movies, 2 or 3 verified stills each (2,150 frames), with title, year,
+director and runtime checked against TMDB on 30 Nov 2026. Frames are TMDB
+backdrops served from `image.tmdb.org` — no API key is needed at runtime,
+and none is shipped in the site. Every kept frame is a genuine still from
+the film — no posters, key art, or promo shots: all 8,283 candidate
+backdrops were CLIP-screened (still vs poster/art, threshold 0.80,
+validated on hand-labeled samples; Animation films got a second pass with
+animation-specific prompts), plus a hand-checked blocklist
+(`frame_blocklist.json`). 1,824 films were dropped for having fewer than 2
+verified stills rather than showing artwork. The Electric State is gone
+entirely (TMDB had no two provable stills for it); The Ninth Gate survives
+with 2. Screening pipeline and scores live in `~/workspace/.framefix`
+(repo run in `.framefix/repo/`).
 
 ## Deploy
 
@@ -53,7 +62,7 @@ Deploy from branch.
 
 - `index.html` — the whole game (markup, styles, logic, movie data)
 - `movies.json` — the source movie data (title, year, director, runtime,
-  genres, studios, 3 frame URLs per film)
+  genres, studios, 2 or 3 verified frame URLs per film)
 - `fetch_data.py` — the script that built the original 42-film
   `movies_curated.json` from TMDB (needs a `TMDB_API_KEY` env var to re-run;
   not needed to deploy)
@@ -61,6 +70,11 @@ Deploy from branch.
   from TMDB (same env var; resumes from `movies_bulk.json`)
 - `build_site.py` — merges the curated + bulk libraries into `movies.json`
   and injects them into `index.html`
+- `clean_frames.py` — re-fetches every film's TMDB backdrops and keeps only
+  language-free, 1280px+ stills, applying `frame_blocklist.json`; drops
+  films with fewer than 3 clean stills (needs a `TMDB_API_KEY` env var)
+- `frame_blocklist.json` — verified-bad frames (poster/key art found in
+  TMDB backdrops) that no filter may reintroduce
 
 ## Notes
 

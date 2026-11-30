@@ -1,0 +1,248 @@
+[
+  {
+    "id": 438631,
+    "title": "Dune",
+    "year": 2021,
+    "director": "Denis Villeneuve",
+    "runtime": 155,
+    "genres": [
+      "Sci-Fi",
+      "Fantasy"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/qVgZu5BTx6pu4owCvVOm4zjTfOi.jpg",
+      "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg"
+    ],
+    "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive."
+  },
+  {
+    "id": 419430,
+    "title": "Get Out",
+    "year": 2017,
+    "director": "Jordan Peele",
+    "runtime": 104,
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "studios": [
+      "A24"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/bBQHALHRAaaORlPNXv7fNcRXYdx.jpg",
+      "https://image.tmdb.org/t/p/w1280/vZ7EVk7FaNEWYqlVWbFLHP8Z0LU.jpg"
+    ],
+    "overview": "Chris and his girlfriend Rose go upstate to visit her parents for the weekend. At first, Chris reads the family's overly accommodating behavior as nervous attempts to deal with their daughter's interracial relationship, but as the weekend progresses, a series of increasingly disturbing discoveries lead him to a truth that he never could have imagined."
+  },
+  {
+    "id": 671,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "year": 2001,
+    "director": "Chris Columbus",
+    "runtime": 152,
+    "genres": [
+      "Fantasy",
+      "Action"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/lvOLivVeX3DVVcwfVkxKf0R22D8.jpg",
+      "https://image.tmdb.org/t/p/w1280/4GlSMUpzSd3cliYGFJVziSDX53S.jpg"
+    ],
+    "overview": "Harry Potter has lived under the stairs at his aunt and uncle's house his whole life. But on his 11th birthday, he learns he's a powerful wizard\u2014with a place waiting for him at the Hogwarts School of Witchcraft and Wizardry. As he learns to harness his newfound powers with the help of the school's kindly headmaster, Harry uncovers the truth about his parents' deaths\u2014and about the villain who's to blame."
+  },
+  {
+    "id": 493922,
+    "title": "Hereditary",
+    "year": 2018,
+    "director": "Ari Aster",
+    "runtime": 128,
+    "genres": [
+      "Horror",
+      "Drama"
+    ],
+    "studios": [
+      "A24"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/4DUoPZOHdPuROP4nyEIsPaMIiQl.jpg",
+      "https://image.tmdb.org/t/p/w1280/k7zVyMERxS5NDucr0kuzqlu0f4O.jpg"
+    ],
+    "overview": "When the matriarch of the Graham family passes away, her daughter begins to unravel cryptic and increasingly terrifying secrets about her ancestry."
+  },
+  {
+    "id": 4935,
+    "title": "Howl's Moving Castle",
+    "year": 2004,
+    "director": "Hayao Miyazaki",
+    "runtime": 119,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Studio Ghibli"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/iuFbU5jiNh8DAxLBGifZCvv3KmB.jpg",
+      "https://image.tmdb.org/t/p/w1280/xqaN2WYQclQlqvKvsOcNgOx2vRn.jpg"
+    ],
+    "overview": "Sophie, a young milliner, is turned into an elderly woman by a witch who enters her shop and curses her. She encounters a wizard named Howl and gets caught up in his resistance to fighting for the king."
+  },
+  {
+    "id": 150540,
+    "title": "Inside Out",
+    "year": 2015,
+    "director": "Pete Docter",
+    "runtime": 95,
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "studios": [
+      "Pixar",
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/j29ekbcLpBvxnGk6LjdTc2EI5SA.jpg",
+      "https://image.tmdb.org/t/p/w1280/o3i6AfTcWAuNvzAUV3q5lOmi6Gx.jpg"
+    ],
+    "overview": "When 11-year-old Riley moves to a new city, her Emotions team up to help her through the transition. Joy, Fear, Anger, Disgust and Sadness work together, but when Joy and Sadness get lost, they must journey through unfamiliar places to get back home."
+  },
+  {
+    "id": 8392,
+    "title": "My Neighbor Totoro",
+    "year": 1988,
+    "director": "Hayao Miyazaki",
+    "runtime": 86,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Studio Ghibli"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/zkThiZAaAie8Lw7RAc5yPTOewBV.jpg",
+      "https://image.tmdb.org/t/p/w1280/95ozIP0A2fKaAXxwDxUEVn74Iux.jpg",
+      "https://image.tmdb.org/t/p/w1280/fxYazFVeOCHpHwuqGuiqcCTw162.jpg"
+    ],
+    "overview": "Two sisters move to the country with their father in order to be closer to their hospitalized mother, and discover the surrounding trees are inhabited by Totoros, magical spirits of the forest. When the youngest runs away from home, the older sister seeks help from the spirits to find her."
+  },
+  {
+    "id": 496243,
+    "title": "Parasite",
+    "year": 2019,
+    "director": "Bong Joon Ho",
+    "runtime": 133,
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg",
+      "https://image.tmdb.org/t/p/w1280/8eihUxjQsJ7WvGySkVMC0EwbPAD.jpg"
+    ],
+    "overview": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident."
+  },
+  {
+    "id": 128,
+    "title": "Princess Mononoke",
+    "year": 1997,
+    "director": "Hayao Miyazaki",
+    "runtime": 134,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Studio Ghibli"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/gl0jzn4BupSbL2qMVeqrjKkF9Js.jpg",
+      "https://image.tmdb.org/t/p/w1280/mpNd0rTVrp6vHJ9Je7wSa3zC8JS.jpg"
+    ],
+    "overview": "Ashitaka, a prince of the disappearing Emishi people, is cursed by a demonized boar god and must journey to the west to find a cure. Along the way, he encounters San, a young human woman fighting to protect the forest, and Lady Eboshi, who is trying to destroy it. Ashitaka must find a way to bring balance to this conflict."
+  },
+  {
+    "id": 807,
+    "title": "Se7en",
+    "year": 1995,
+    "director": "David Fincher",
+    "runtime": 127,
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/jwBs4djVIe9Kz3Vu9rsI9aEEKWU.jpg",
+      "https://image.tmdb.org/t/p/w1280/iwgl8zlrrfvfWp9k9Paj8lvFEvS.jpg"
+    ],
+    "overview": "Two homicide detectives are on a desperate hunt for a serial killer whose crimes are based on the \"seven deadly sins\" in this dark and haunting film that takes viewers from the tortured remains of one victim to the next. The seasoned Det. Somerset researches each sin in an effort to get inside the killer's mind, while his novice partner, Mills, scoffs at his efforts to unravel the case."
+  },
+  {
+    "id": 129,
+    "title": "Spirited Away",
+    "year": 2001,
+    "director": "Hayao Miyazaki",
+    "runtime": 125,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Studio Ghibli"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/dyJvKsNs2KP8qQnAXbRwDjblViy.jpg",
+      "https://image.tmdb.org/t/p/w1280/m4TUa2ciEWSlk37rOsjiSIvZDXE.jpg",
+      "https://image.tmdb.org/t/p/w1280/bVggfCvAPnFalIctxgpaCRTF97z.jpg"
+    ],
+    "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family."
+  },
+  {
+    "id": 278,
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "director": "Frank Darabont",
+    "runtime": 142,
+    "genres": [
+      "Drama"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/v8xVDqt8uCul3c3mgx4VpGCwxJC.jpg",
+      "https://image.tmdb.org/t/p/w1280/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg"
+    ],
+    "overview": "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- including an older prisoner named Red -- for his integrity and unquenchable sense of hope."
+  },
+  {
+    "id": 862,
+    "title": "Toy Story",
+    "year": 1995,
+    "director": "John Lasseter",
+    "runtime": 81,
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "studios": [
+      "Pixar",
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/8AqWECiUHnz1Crj69uB9vhiK9Le.jpg",
+      "https://image.tmdb.org/t/p/w1280/bSoOThXLrbgtphS2eZjwy2xYwVt.jpg"
+    ],
+    "overview": "Led by Woody, Andy's toys live happily in his room until Andy's birthday brings Buzz Lightyear onto the scene. Afraid of losing his place in Andy's heart, Woody plots against Buzz. But when circumstances separate Buzz and Woody from their owner, the duo eventually learns to put aside their differences."
+  }
+]
