@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CineFrame — Guess the Movie from One Frame</title>
+<meta name="description" content="Pick a genre or a studio, type a timestamp, a frame from that moment appears. Guess the movie.">
+<style>
+  :root{
+    --bg:#0e0f11; --surface:#17181c; --surface2:#1e1f24; --border:#2a2b31;
+    --text:#f2f2ef; --muted:#a2a3a8; --accent:#e0a92e; --accent-text:#171204;
+    --good:#3fb97a; --bad:#e05d4d; --focus:#e0a92e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",sans-serif;
+    font-size:16px; line-height:1.5;
+  }
+  a{color:var(--accent)}
+  button{font:inherit; cursor:pointer}
+  button:focus-visible, input:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+  button:disabled{opacity:.45; cursor:not-allowed}
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px 64px}
+
+  /* Header */
+  .topbar{
+    max-width:880px; margin:0 auto; padding:16px 16px 0;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.14em; font-size:17px}
+  .brand svg{display:block}
+  .top-right{display:flex; align-items:center; gap:10px}
+  .best-pill{font-size:13px; color:var(--muted); border:1px solid var(--border); border-radius:6px; padding:6px 10px; background:var(--surface)}
+
+  /* Buttons */
+  .btn{
+    border:1px solid var(--border); background:var(--surface2); color:var(--text);
+    border-radius:8px; padding:10px 16px; font-weight:600;
+  }
+  .btn:hover:not(:disabled){border-color:#3d3e45}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-text)}
+  .btn.primary:hover:not(:disabled){background:#ecb93c}
+  .btn.ghost{background:transparent}
+  .btn.big{width:100%; padding:14px; font-size:17px}
+  .btn.danger{border-color:#5a2b25; color:#f0a196; background:transparent}
+
+  /* Home */
+  h1{font-size:clamp(30px,6vw,44px); line-height:1.08; letter-spacing:-.01em; margin:28px 0 12px}
+  .lede{color:var(--muted); font-size:18px; margin:0 0 24px; max-width:600px}
+  .mode-row{display:flex; gap:8px; margin-bottom:12px}
+  .mode-btn{
+    flex:1; padding:11px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-weight:700;
+  }
+  .mode-btn.active{background:var(--accent); border-color:var(--accent); color:var(--accent-text)}
+  .cat-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; margin-bottom:24px}
+  .cat-btn{
+    text-align:left; padding:14px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text);
+  }
+  .cat-btn:hover{border-color:#3d3e45}
+  .cat-btn.active{border-color:var(--accent); background:#221d10}
+  .cat-btn .cat-name{display:block; font-weight:700; font-size:16px}
+  .cat-btn .cat-count{display:block; color:var(--muted); font-size:13px; margin-top:2px}
+  .settings{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px}
+  @media (max-width:560px){ .settings{grid-template-columns:1fr} }
+  .setting label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px; font-weight:600}
+  .seg{display:flex; gap:8px}
+  .seg button{
+    flex:1; padding:10px 8px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-size:14px; font-weight:600;
+  }
+  .seg button.active{background:var(--accent); border-color:var(--accent); color:var(--accent-text)}
+  .picked{color:var(--muted); font-size:14px; min-height:20px; margin:10px 0 0}
+  .picked b{color:var(--text)}
+
+  .howto{margin-top:36px; border-top:1px solid var(--border); padding-top:20px}
+  .howto h2{font-size:20px; margin:0 0 12px}
+  .howto ol{margin:0 0 16px; padding-left:22px; color:var(--text)}
+  .howto li{margin-bottom:8px}
+  .howto li span{color:var(--muted)}
+  .score-table{width:100%; border-collapse:collapse; font-size:14px}
+  .score-table td{padding:7px 0; border-top:1px solid var(--border); color:var(--muted)}
+  .score-table td:last-child{text-align:right; color:var(--text); font-weight:600}
+  .score-table td:first-child{color:var(--text)}
+
+  /* Game */
+  .hud{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:baseline; margin:24px 0 10px; font-size:15px}
+  .hud b{font-size:16px}
+  .hud .hud-cat{margin-left:auto; color:var(--muted); font-size:14px}
+  .timer{display:flex; align-items:center; gap:10px; margin-bottom:12px}
+  .timer-track{flex:1; height:6px; background:var(--surface2); border-radius:3px; overflow:hidden}
+  .timer-bar{height:100%; width:100%; background:var(--accent)}
+  .timer-bar.low{background:var(--bad)}
+  .timer-text{font-size:13px; color:var(--muted); min-width:32px; text-align:right}
+  .stage{
+    position:relative; aspect-ratio:16/9; background:#000; border:1px solid var(--border);
+    border-radius:8px; overflow:hidden;
+  }
+  .stage img{width:100%; height:100%; object-fit:cover; display:block}
+  .stage-empty{
+    position:absolute; inset:0; display:flex; flex-direction:column; gap:8px;
+    align-items:center; justify-content:center; text-align:center; padding:20px; color:var(--muted);
+  }
+  .stage-empty .big{font-size:18px; font-weight:700; color:var(--text)}
+  .frame-badge{
+    position:absolute; left:10px; top:10px; background:rgba(0,0,0,.78); color:#fff;
+    font-size:13px; font-weight:700; letter-spacing:.04em; padding:5px 9px; border-radius:6px;
+  }
+  .frame-count{
+    position:absolute; right:10px; top:10px; background:rgba(0,0,0,.78); color:#fff;
+    font-size:13px; font-weight:600; padding:5px 9px; border-radius:6px;
+  }
+  .timeline{margin:12px 0 4px}
+  .tl-track{position:relative; height:6px; background:var(--surface2); border-radius:3px}
+  .tl-fill{position:absolute; left:0; top:0; bottom:0; width:0; background:var(--accent); border-radius:3px}
+  .tl-mark{
+    position:absolute; top:-3px; width:12px; height:12px; border-radius:50%;
+    background:var(--accent); border:2px solid var(--bg); transform:translateX(-50%);
+  }
+  .tl-labels{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px}
+  .peek-row{display:flex; gap:8px; margin-top:14px}
+  .peek-row label{
+    position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;
+  }
+  .peek-row input{
+    flex:1; min-width:0; padding:11px 12px; font-size:16px; color:var(--text);
+    background:var(--surface); border:1px solid var(--border); border-radius:8px; font-variant-numeric:tabular-nums;
+  }
+  .scrub{width:100%; margin:14px 0 4px; accent-color:var(--accent)}
+  .quick-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:14px; color:var(--muted)}
+  .quick-row button{
+    padding:7px 12px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-size:14px; font-weight:600;
+  }
+  .quick-row button:hover:not(:disabled){border-color:#3d3e45}
+  .peeks{margin-left:auto; font-size:13px}
+  .error{color:#f0a196; font-size:14px; margin:10px 0 0}
+  .hints{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:18px; font-size:14px; color:var(--muted)}
+  .hints button{
+    padding:7px 12px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface); color:var(--text); font-size:14px; font-weight:600;
+  }
+  .hints button:disabled{opacity:1; border-color:var(--accent); color:var(--accent)}
+  .hint-area{margin-top:10px; font-size:15px}
+  .hint-area span{display:inline-block; background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:6px 10px; margin:0 8px 8px 0}
+  .points-line{margin-top:14px; font-size:14px; color:var(--muted)}
+  .points-line b{color:var(--text)}
+  .guess-block{margin-top:16px}
+  .choices{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:560px){ .choices{grid-template-columns:1fr} }
+  .choice{
+    padding:14px; border-radius:8px; border:1px solid var(--border); text-align:left;
+    background:var(--surface); color:var(--text); font-weight:600;
+  }
+  .choice:hover:not(:disabled){border-color:#3d3e45}
+  .choice.correct{border-color:var(--good); background:#12241a; color:#8fe0b4}
+  .choice.wrong{border-color:var(--bad); background:#2a1512; color:#f0a196}
+  .type-row{display:flex; gap:8px}
+  .type-row input{
+    flex:1; min-width:0; padding:12px; font-size:16px; color:var(--text);
+    background:var(--surface); border:1px solid var(--border); border-radius:8px;
+  }
+  .attempts{font-size:13px; color:var(--muted); margin:8px 0 0}
+  .answer{
+    margin-top:18px; border:1px solid var(--border); border-radius:8px;
+    background:var(--surface); padding:16px;
+  }
+  .answer.correct{border-color:var(--good)}
+  .answer.missed{border-color:var(--bad)}
+  .answer h3{margin:0 0 4px; font-size:19px}
+  .answer p{margin:0 0 6px; color:var(--muted)}
+  .answer .pts{color:var(--text); font-weight:700}
+  .answer .btn{margin-top:10px}
+  .game-foot{display:flex; gap:10px; margin-top:20px}
+
+  /* Results */
+  .big-score{font-size:52px; font-weight:800; letter-spacing:-.02em; margin:8px 0 4px; font-variant-numeric:tabular-nums}
+  .result-rank{font-size:18px; font-weight:700; margin:0 0 4px}
+  .result-sub{color:var(--muted); margin:0 0 20px}
+  .result-stats{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px}
+  .stat{border:1px solid var(--border); border-radius:8px; background:var(--surface); padding:12px 16px; min-width:120px}
+  .stat .v{font-size:22px; font-weight:800; font-variant-numeric:tabular-nums}
+  .stat .k{font-size:13px; color:var(--muted)}
+  .round-list{list-style:none; margin:0 0 24px; padding:0; border-top:1px solid var(--border)}
+  .round-list li{
+    display:flex; gap:12px; justify-content:space-between; padding:11px 2px;
+    border-bottom:1px solid var(--border); font-size:15px;
+  }
+  .round-list .r-title b{font-weight:700}
+  .round-list .r-title span{color:var(--muted); font-size:13px; display:block}
+  .round-list .r-pts{font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .round-list .r-pts.zero{color:var(--muted)}
+  .result-actions{display:flex; flex-wrap:wrap; gap:10px}
+  .copy-note{color:var(--muted); font-size:14px; margin-top:10px; min-height:20px}
+
+  footer{border-top:1px solid var(--border); margin-top:48px; padding-top:16px; color:var(--muted); font-size:13px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <rect x="1.5" y="3.5" width="23" height="19" rx="3" stroke="#e0a92e" stroke-width="2"/>
+      <rect x="5.5" y="7.5" width="4" height="3" rx="1" fill="#e0a92e"/>
+      <rect x="5.5" y="15.5" width="4" height="3" rx="1" fill="#e0a92e"/>
+      <rect x="16.5" y="7.5" width="4" height="3" rx="1" fill="#e0a92e"/>
+      <rect x="16.5" y="15.5" width="4" height="3" rx="1" fill="#e0a92e"/>
+    </svg>
+    CINEFRAME
+  </div>
+  <div class="top-right">
+    <span class="best-pill" id="bestBadge">Best: 0</span>
+    <button class="btn ghost" id="howBtn" type="button">How to play</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home">
+    <h1>Guess the movie.<br>One frame at a time.</h1>
+    <p class="lede">Pick a genre or a studio. Type a timestamp. A frame from that exact moment appears. Name the film.</p>
+
+    <div class="mode-row" role="group" aria-label="Choose by genre or studio">
+      <button type="button" class="mode-btn active" id="modeGenre">Genre</button>
+      <button type="button" class="mode-btn" id="modeStudio">Studio</button>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <div class="settings">
+      <div class="setting">
+        <label id="diffLabel">Difficulty</label>
+        <div class="seg" role="group" aria-labelledby="diffLabel">
+          <button type="button" data-diff="casual" class="active">Casual · 4 choices</button>
+          <button type="button" data-diff="cinephile">Cinephile · type it</button>
+        </div>
+      </div>
+      <div class="setting">
+        <label id="roundsLabel">Rounds</label>
+        <div class="seg" role="group" aria-labelledby="roundsLabel">
+          <button type="button" data-rounds="5">5</button>
+          <button type="button" data-rounds="10" class="active">10</button>
+          <button type="button" data-rounds="15">15</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn primary big" id="startBtn" disabled>Choose a category to start</button>
+    <p class="picked" id="pickedLine"></p>
+
+    <section class="howto" id="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Pick a genre or a studio.</b> <span>The mystery film comes from that shelf only.</span></li>
+        <li><b>Type a timestamp</b> <span>like 00:42:17 — or drag the slider, or jump to Early / Middle / Late. The frame from that moment appears. Each round has 3 frames to find.</span></li>
+        <li><b>Guess the movie</b> <span>from the choices, or type the title in Cinephile mode. You get 3 guesses and 60 seconds per round.</span></li>
+        <li><b>Use hints if you&rsquo;re stuck.</b> <span>Year, director and runtime each cost points.</span></li>
+      </ol>
+      <table class="score-table">
+        <tr><td>Correct guess</td><td>up to 1,000 pts</td></tr>
+        <tr><td>Fast answer bonus</td><td>up to +200 pts</td></tr>
+        <tr><td>Each extra frame</td><td>&minus;150 pts</td></tr>
+        <tr><td>Each hint</td><td>&minus;100 pts</td></tr>
+        <tr><td>Each wrong guess</td><td>&minus;150 pts</td></tr>
+      </table>
+    </section>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" hidden>
+    <div class="hud">
+      <div>Round <b id="hudRound">1/10</b></div>
+      <div>Score <b id="hudScore">0</b></div>
+      <div>Streak <b id="hudStreak">&times;0</b></div>
+      <div class="hud-cat" id="hudCat"></div>
+    </div>
+    <div class="timer">
+      <div class="timer-track"><div class="timer-bar" id="timerBar"></div></div>
+      <span class="timer-text" id="timerText">60s</span>
+    </div>
+
+    <div class="stage" id="stage">
+      <img id="frameImg" hidden alt="A frame from the mystery movie">
+      <div class="stage-empty" id="stageEmpty">
+        <svg width="40" height="40" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1.5" y="3.5" width="23" height="19" rx="3" stroke="#a2a3a8" stroke-width="1.6"/>
+          <rect x="5.5" y="7.5" width="4" height="3" rx="1" fill="#a2a3a8"/>
+          <rect x="5.5" y="15.5" width="4" height="3" rx="1" fill="#a2a3a8"/>
+          <rect x="16.5" y="7.5" width="4" height="3" rx="1" fill="#a2a3a8"/>
+          <rect x="16.5" y="15.5" width="4" height="3" rx="1" fill="#a2a3a8"/>
+        </svg>
+        <div class="big">No frame yet</div>
+        <div>Type a timestamp below to reveal a frame from this film.</div>
+      </div>
+      <div class="frame-badge" id="frameBadge" hidden>FRAME @ <span id="badgeTs"></span></div>
+      <div class="frame-count" id="frameCount" hidden></div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-track"><div class="tl-fill" id="tlFill"></div><span id="tlMarks"></span></div>
+      <div class="tl-labels"><span>Start of film</span><span>Middle</span><span>End of film</span></div>
+    </div>
+
+    <div class="peek-row">
+      <label for="tsInput">Timestamp (HH:MM:SS or MM:SS)</label>
+      <input id="tsInput" inputmode="numeric" placeholder="00:42:17" autocomplete="off" spellcheck="false">
+      <button type="button" class="btn primary" id="peekBtn">Show frame</button>
+    </div>
+    <input type="range" class="scrub" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Scrub through the film">
+    <div class="quick-row">
+      <span>Jump to:</span>
+      <button type="button" data-third="0">Early</button>
+      <button type="button" data-third="1">Middle</button>
+      <button type="button" data-third="2">Late</button>
+      <span class="peeks" id="peeksLeft"></span>
+    </div>
+    <p class="error" id="tsError" hidden></p>
+
+    <div class="hints">
+      <span>Hints (&minus;100 each):</span>
+      <button type="button" id="hintYear">Year</button>
+      <button type="button" id="hintDirector">Director</button>
+      <button type="button" id="hintRuntime">Runtime</button>
+    </div>
+    <div class="hint-area" id="hintArea"></div>
+    <p class="points-line" id="pointsLine"></p>
+
+    <div class="guess-block" id="guessArea"></div>
+    <div class="answer" id="answerPanel" hidden></div>
+
+    <div class="game-foot">
+      <button type="button" class="btn ghost" id="skipBtn">Skip this round</button>
+      <button type="button" class="btn ghost" id="quitBtn">Quit to menu</button>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="screen-results" hidden>
+    <h2 id="resultTitle">Your score</h2>
+    <p class="big-score" id="finalScore">0</p>
+    <p class="result-rank" id="resultRank"></p>
+    <p class="result-sub" id="resultSub"></p>
+    <div class="result-stats" id="resultStats"></div>
+    <ol class="round-list" id="roundList"></ol>
+    <div class="result-actions">
+      <button type="button" class="btn primary" id="againBtn">Play again</button>
+      <button type="button" class="btn" id="changeBtn">Change category</button>
+      <button type="button" class="btn" id="copyBtn">Copy my score</button>
+    </div>
+    <p class="copy-note" id="copyNote"></p>
+  </section>
+
+  <footer>
+    Frames are film stills from TMDB (image.tmdb.org). Titles, years, directors and runtimes were verified against TMDB on 30 Nov 2026.
+    No account, no API key — the game runs entirely in your browser and your best score stays on this device.
+  </footer>
+</main>
+
+<script>
+"use strict";
+const MOVIES = [{"id":27205,"title":"Inception","year":2010,"director":"Christopher Nolan","runtime":148,"genres":["Sci-Fi","Action"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg","https://image.tmdb.org/t/p/w1280/ii8QGacT3MXESqBckQlyrATY0lT.jpg","https://image.tmdb.org/t/p/w1280/s3TBrRGB1iav7gFOCNx3H31MoES.jpg"],"overview":"Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious."},{"id":157336,"title":"Interstellar","year":2014,"director":"Christopher Nolan","runtime":169,"genres":["Sci-Fi","Drama"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg","https://image.tmdb.org/t/p/w1280/vgnoBSVzWAV9sNQUORaDGvDp7wx.jpg","https://image.tmdb.org/t/p/w1280/5XNQBqnBwPA9yT0jZ0p3s8bbLh0.jpg"],"overview":"The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage."},{"id":155,"title":"The Dark Knight","year":2008,"director":"Christopher Nolan","runtime":152,"genres":["Action","Drama"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg","https://image.tmdb.org/t/p/w1280/dqK9Hag1054tghRQSqLSfrkvQnA.jpg","https://image.tmdb.org/t/p/w1280/6SfX1p5G4EEEDnEulFJeSxgbtSV.jpg"],"overview":"Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker."},{"id":76341,"title":"Mad Max: Fury Road","year":2015,"director":"George Miller","runtime":121,"genres":["Action","Sci-Fi"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/l0eIS009XtEO80aC6zjM3o3AkEl.jpg","https://image.tmdb.org/t/p/w1280/uT895WNwm0aIJRtGizcQhrejWUo.jpg","https://image.tmdb.org/t/p/w1280/n6vWE0bXq4ImAM00iM5gWyORNSM.jpg"],"overview":"An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken, and most everyone is crazed fighting for the necessities of life. Within this world exist two rebels on the run who just might be able to restore order."},{"id":245891,"title":"John Wick","year":2014,"director":"Chad Stahelski","runtime":101,"genres":["Action","Thriller"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/ff2ti5DkA9UYLzyqhQfI2kZqEuh.jpg","https://image.tmdb.org/t/p/w1280/7dzngS8pLkGJpyeskCFcjPO9qLF.jpg","https://image.tmdb.org/t/p/w1280/eD7FnB7LLrBV5ewjdGLYTAoV9Mv.jpg"],"overview":"Ex-hitman John Wick comes out of retirement to track down the gangsters that took everything from him."},{"id":361743,"title":"Top Gun: Maverick","year":2022,"director":"Joseph Kosinski","runtime":131,"genres":["Action","Drama"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/AaV1YIdWKnjAIAOe8UUKBFm327v.jpg","https://image.tmdb.org/t/p/w1280/5AcP07WJl1VZbnloLZrMVgYjR2s.jpg","https://image.tmdb.org/t/p/w1280/kBSSbN1sOiJtXjAGVZXxHJR9Kox.jpg"],"overview":"After more than thirty years of service as one of the Navy\u2019s top aviators, and dodging the advancement in rank that would ground him, Pete \u201cMaverick\u201d Mitchell finds himself training a detachment of TOP GUN graduates for a specialized mission the likes of which no living pilot has ever seen."},{"id":335984,"title":"Blade Runner 2049","year":2017,"director":"Denis Villeneuve","runtime":164,"genres":["Sci-Fi","Drama"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg","https://image.tmdb.org/t/p/w1280/mVr0UiqyltcfqxbAUcLl9zWL8ah.jpg","https://image.tmdb.org/t/p/w1280/3bWUP9kyf9BxVc0hmZdqXB2w4UP.jpg"],"overview":"Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what's left of society into chaos. K's discovery leads him on a quest to find Rick Deckard, a former LAPD blade runner who has been missing for 30 years."},{"id":438631,"title":"Dune","year":2021,"director":"Denis Villeneuve","runtime":155,"genres":["Sci-Fi","Fantasy"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/xS0g3s4blsiPmtpjjb7chFjI1ip.jpg","https://image.tmdb.org/t/p/w1280/h61Kc0NC7d90jNwXfBx5js7DnSQ.jpg","https://image.tmdb.org/t/p/w1280/qVgZu5BTx6pu4owCvVOm4zjTfOi.jpg"],"overview":"Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive."},{"id":862,"title":"Toy Story","year":1995,"director":"John Lasseter","runtime":81,"genres":["Animation","Comedy"],"studios":["Pixar","Disney"],"frames":["https://image.tmdb.org/t/p/w1280/8AqWECiUHnz1Crj69uB9vhiK9Le.jpg","https://image.tmdb.org/t/p/w1280/HAL8AHcfFB8QRcRpFi5DCyR0i8.jpg","https://image.tmdb.org/t/p/w1280/39QpDXKtzVP4gkGxZIkjJNkOTWr.jpg"],"overview":"Led by Woody, Andy's toys live happily in his room until Andy's birthday brings Buzz Lightyear onto the scene. Afraid of losing his place in Andy's heart, Woody plots against Buzz. But when circumstances separate Buzz and Woody from their owner, the duo eventually learns to put aside their differences."},{"id":129,"title":"Spirited Away","year":2001,"director":"Hayao Miyazaki","runtime":125,"genres":["Animation","Fantasy"],"studios":["Studio Ghibli"],"frames":["https://image.tmdb.org/t/p/w1280/dyJvKsNs2KP8qQnAXbRwDjblViy.jpg","https://image.tmdb.org/t/p/w1280/m4TUa2ciEWSlk37rOsjiSIvZDXE.jpg","https://image.tmdb.org/t/p/w1280/bVggfCvAPnFalIctxgpaCRTF97z.jpg"],"overview":"A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family."},{"id":324857,"title":"Spider-Man: Into the Spider-Verse","year":2018,"director":"Bob Persichetti","runtime":117,"genres":["Animation","Action"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/1ntePsIqeklfmrQJqZPncCydsqY.jpg","https://image.tmdb.org/t/p/w1280/qGQf2OHIkoh89K8XeKQzhxczf96.jpg","https://image.tmdb.org/t/p/w1280/b9YkKJcW3pPaXgMZu9uoT7v9yRB.jpg"],"overview":"Struggling to find his place in the world while juggling school and family, Brooklyn teenager Miles Morales is unexpectedly bitten by a radioactive spider and develops unfathomable powers just like the one and only Spider-Man. While wrestling with the implications of his new abilities, Miles discovers a super collider created by the madman Wilson \"Kingpin\" Fisk, causing others from across the Spider-Verse to be inadvertently transported to his dimension."},{"id":354912,"title":"Coco","year":2017,"director":"Lee Unkrich","runtime":105,"genres":["Animation","Fantasy"],"studios":["Pixar","Disney"],"frames":["https://image.tmdb.org/t/p/w1280/g7CHF8gTLGooTbP4GznIGwaqAGL.jpg","https://image.tmdb.org/t/p/w1280/bnkf3C2ZMF6i7MLOemWqEHDMqfh.jpg","https://image.tmdb.org/t/p/w1280/lxfCCC41yC4KEHBYtB7E0YsWA9c.jpg"],"overview":"Despite his family\u2019s baffling generations-old ban on music, Miguel dreams of becoming an accomplished musician like his idol, Ernesto de la Cruz. Desperate to prove his talent, Miguel finds himself in the stunning and colorful Land of the Dead following a mysterious chain of events. Along the way, he meets charming trickster Hector, and together, they set off on an extraordinary journey to unlock the real story behind Miguel's family history."},{"id":14160,"title":"Up","year":2009,"director":"Pete Docter","runtime":96,"genres":["Animation","Comedy"],"studios":["Pixar","Disney"],"frames":["https://image.tmdb.org/t/p/w1280/hGGC9gKo7CFE3fW07RA587e5kol.jpg","https://image.tmdb.org/t/p/w1280/vmU4aluI4SYiPIYC5ghqXAu29tK.jpg","https://image.tmdb.org/t/p/w1280/mH9IXGi80ySUDkxl7uwsKNwqcyC.jpg"],"overview":"Carl Fredricksen spent his entire life dreaming of exploring the globe and experiencing life to its fullest. But at age 78, life seems to have passed him by, until a twist of fate (and a persistent 8-year old Wilderness Explorer named Russell) gives him a new lease on life."},{"id":150540,"title":"Inside Out","year":2015,"director":"Pete Docter","runtime":95,"genres":["Animation","Comedy"],"studios":["Pixar","Disney"],"frames":["https://image.tmdb.org/t/p/w1280/jJKZaTBNenlFclQyjrnvzkRmvWE.jpg","https://image.tmdb.org/t/p/w1280/j29ekbcLpBvxnGk6LjdTc2EI5SA.jpg","https://image.tmdb.org/t/p/w1280/o3i6AfTcWAuNvzAUV3q5lOmi6Gx.jpg"],"overview":"When 11-year-old Riley moves to a new city, her Emotions team up to help her through the transition. Joy, Fear, Anger, Disgust and Sadness work together, but when Joy and Sadness get lost, they must journey through unfamiliar places to get back home."},{"id":8392,"title":"My Neighbor Totoro","year":1988,"director":"Hayao Miyazaki","runtime":86,"genres":["Animation","Fantasy"],"studios":["Studio Ghibli"],"frames":["https://image.tmdb.org/t/p/w1280/zkThiZAaAie8Lw7RAc5yPTOewBV.jpg","https://image.tmdb.org/t/p/w1280/95ozIP0A2fKaAXxwDxUEVn74Iux.jpg","https://image.tmdb.org/t/p/w1280/fxYazFVeOCHpHwuqGuiqcCTw162.jpg"],"overview":"Two sisters move to the country with their father in order to be closer to their hospitalized mother, and discover the surrounding trees are inhabited by Totoros, magical spirits of the forest. When the youngest runs away from home, the older sister seeks help from the spirits to find her."},{"id":128,"title":"Princess Mononoke","year":1997,"director":"Hayao Miyazaki","runtime":134,"genres":["Animation","Fantasy"],"studios":["Studio Ghibli"],"frames":["https://image.tmdb.org/t/p/w1280/gl0jzn4BupSbL2qMVeqrjKkF9Js.jpg","https://image.tmdb.org/t/p/w1280/sXV0NVLtyEsOdaEXnMcRGwUhIi0.jpg","https://image.tmdb.org/t/p/w1280/mpNd0rTVrp6vHJ9Je7wSa3zC8JS.jpg"],"overview":"Ashitaka, a prince of the disappearing Emishi people, is cursed by a demonized boar god and must journey to the west to find a cure. Along the way, he encounters San, a young human woman fighting to protect the forest, and Lady Eboshi, who is trying to destroy it. Ashitaka must find a way to bring balance to this conflict."},{"id":4935,"title":"Howl's Moving Castle","year":2004,"director":"Hayao Miyazaki","runtime":119,"genres":["Animation","Fantasy"],"studios":["Studio Ghibli"],"frames":["https://image.tmdb.org/t/p/w1280/nv5wwZou159v5OC61i4ElR7OqyY.jpg","https://image.tmdb.org/t/p/w1280/iuFbU5jiNh8DAxLBGifZCvv3KmB.jpg","https://image.tmdb.org/t/p/w1280/xqaN2WYQclQlqvKvsOcNgOx2vRn.jpg"],"overview":"Sophie, a young milliner, is turned into an elderly woman by a witch who enters her shop and curses her. She encounters a wizard named Howl and gets caught up in his resistance to fighting for the king."},{"id":419430,"title":"Get Out","year":2017,"director":"Jordan Peele","runtime":104,"genres":["Horror","Thriller"],"studios":["A24"],"frames":["https://image.tmdb.org/t/p/w1280/bBQHALHRAaaORlPNXv7fNcRXYdx.jpg","https://image.tmdb.org/t/p/w1280/o8dPH0ZSIyyViP6rjRX1djwCUwI.jpg","https://image.tmdb.org/t/p/w1280/vZ7EVk7FaNEWYqlVWbFLHP8Z0LU.jpg"],"overview":"Chris and his girlfriend Rose go upstate to visit her parents for the weekend. At first, Chris reads the family's overly accommodating behavior as nervous attempts to deal with their daughter's interracial relationship, but as the weekend progresses, a series of increasingly disturbing discoveries lead him to a truth that he never could have imagined."},{"id":447332,"title":"A Quiet Place","year":2018,"director":"John Krasinski","runtime":91,"genres":["Horror","Thriller"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/nHRUtBwFNnNN70vcQ7lAsjc2T6S.jpg","https://image.tmdb.org/t/p/w1280/iD8g4vLN0gnsaOP28oGcww0yhGH.jpg","https://image.tmdb.org/t/p/w1280/nIrDm42dy5PaXtUAzUfPmxM4mQm.jpg"],"overview":"A family is forced to live in silence while hiding from creatures that hunt by sound."},{"id":493922,"title":"Hereditary","year":2018,"director":"Ari Aster","runtime":128,"genres":["Horror","Drama"],"studios":["A24"],"frames":["https://image.tmdb.org/t/p/w1280/4DUoPZOHdPuROP4nyEIsPaMIiQl.jpg","https://image.tmdb.org/t/p/w1280/pS9Aub8MPyQbENblGD8mHeaqMuv.jpg","https://image.tmdb.org/t/p/w1280/k7zVyMERxS5NDucr0kuzqlu0f4O.jpg"],"overview":"When the matriarch of the Graham family passes away, her daughter begins to unravel cryptic and increasingly terrifying secrets about her ancestry."},{"id":138843,"title":"The Conjuring","year":2013,"director":"James Wan","runtime":112,"genres":["Horror","Thriller"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/ecKQlAEG95k62SMGhvX83oEqANK.jpg","https://image.tmdb.org/t/p/w1280/aQCCpAIdWAp6wyFgjMry4okwrZo.jpg","https://image.tmdb.org/t/p/w1280/aXI5CyVIWriraQfY3UQlCHK4QW8.jpg"],"overview":"Paranormal investigators Ed and Lorraine Warren work to help a family terrorized by a dark presence in their farmhouse. Forced to confront a powerful entity, the Warrens find themselves caught in the most terrifying case of their lives."},{"id":120467,"title":"The Grand Budapest Hotel","year":2014,"director":"Wes Anderson","runtime":100,"genres":["Comedy","Drama"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/jK65srQczOKTpW62wPxwwKztGgE.jpg","https://image.tmdb.org/t/p/w1280/9udCLTxTFl28RxnK8Q05E154ZGa.jpg","https://image.tmdb.org/t/p/w1280/xHDynIimfsgj0ZOs0j5ma8v1vmM.jpg"],"overview":"The Grand Budapest Hotel tells of a legendary concierge at a famous European hotel between the wars and his friendship with a young employee who becomes his trusted prot\u00e9g\u00e9. The story involves the theft and recovery of a priceless Renaissance painting, the battle for an enormous family fortune and the slow and then sudden upheavals that transformed Europe during the first half of the 20th century."},{"id":496243,"title":"Parasite","year":2019,"director":"Bong Joon Ho","runtime":133,"genres":["Drama","Thriller"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg","https://image.tmdb.org/t/p/w1280/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg","https://image.tmdb.org/t/p/w1280/8eihUxjQsJ7WvGySkVMC0EwbPAD.jpg"],"overview":"All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident."},{"id":313369,"title":"La La Land","year":2016,"director":"Damien Chazelle","runtime":129,"genres":["Drama","Comedy"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg","https://image.tmdb.org/t/p/w1280/2wmDyHz4gvF6m51IQZJnJzlLsnz.jpg","https://image.tmdb.org/t/p/w1280/rVRtRE6HJ5xbdo5jd9aTT8tEVaF.jpg"],"overview":"Mia, an aspiring actress, serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars, but as success mounts they are faced with decisions that begin to fray the fragile fabric of their love affair, and the dreams they worked so hard to maintain in each other threaten to rip them apart."},{"id":278,"title":"The Shawshank Redemption","year":1994,"director":"Frank Darabont","runtime":142,"genres":["Drama"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/jFkuJbWsciMwgcpOEkJIlxTElEp.jpg","https://image.tmdb.org/t/p/w1280/v8xVDqt8uCul3c3mgx4VpGCwxJC.jpg","https://image.tmdb.org/t/p/w1280/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg"],"overview":"Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- including an older prisoner named Red -- for his integrity and unquenchable sense of hope."},{"id":13,"title":"Forrest Gump","year":1994,"director":"Robert Zemeckis","runtime":142,"genres":["Drama","Comedy"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg","https://image.tmdb.org/t/p/w1280/ghgfzbEV7kbpbi1O8eIILKVXEA8.jpg","https://image.tmdb.org/t/p/w1280/67HggiWaP9ZLv5sPYmyRV37yAJM.jpg"],"overview":"A man with a low IQ has accomplished great things in his life and been present during significant historic events\u2014in each case, far exceeding what anyone imagined he could do. But despite all he has achieved, his one true love eludes him."},{"id":671,"title":"Harry Potter and the Philosopher's Stone","year":2001,"director":"Chris Columbus","runtime":152,"genres":["Fantasy","Action"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/qrKcg4CbBm3165QNT3kQWQnqlTM.jpg","https://image.tmdb.org/t/p/w1280/lvOLivVeX3DVVcwfVkxKf0R22D8.jpg","https://image.tmdb.org/t/p/w1280/hziiv14OpD73u9gAak4XDDfBKa2.jpg"],"overview":"Harry Potter has lived under the stairs at his aunt and uncle's house his whole life. But on his 11th birthday, he learns he's a powerful wizard\u2014with a place waiting for him at the Hogwarts School of Witchcraft and Wizardry. As he learns to harness his newfound powers with the help of the school's kindly headmaster, Harry uncovers the truth about his parents' deaths\u2014and about the villain who's to blame."},{"id":120,"title":"The Lord of the Rings: The Fellowship of the Ring","year":2001,"director":"Peter Jackson","runtime":179,"genres":["Fantasy","Action"],"studios":["Warner Bros"],"frames":["https://image.tmdb.org/t/p/w1280/z51Wzj94hvAIsWfknifKTqKJRwp.jpg","https://image.tmdb.org/t/p/w1280/oiwc338EoBgS4sEI2ixAny4KQKg.jpg","https://image.tmdb.org/t/p/w1280/zzIdXP769uYxQq6rK9plfeoVdTo.jpg"],"overview":"Young hobbit Frodo Baggins, after inheriting a mysterious ring from his uncle Bilbo, must leave his home in order to keep it from falling into the hands of its evil creator. Along the way, a fellowship is formed to protect the ringbearer and make sure that the ring arrives at its final destination: Mt. Doom, the only place where it can be destroyed."},{"id":807,"title":"Se7en","year":1995,"director":"David Fincher","runtime":127,"genres":["Thriller","Drama"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/jwBs4djVIe9Kz3Vu9rsI9aEEKWU.jpg","https://image.tmdb.org/t/p/w1280/i5H7zusQGsysGQ8i6P361Vnr0n2.jpg","https://image.tmdb.org/t/p/w1280/iwgl8zlrrfvfWp9k9Paj8lvFEvS.jpg"],"overview":"Two homicide detectives are on a desperate hunt for a serial killer whose crimes are based on the \"seven deadly sins\" in this dark and haunting film that takes viewers from the tortured remains of one victim to the next. The seasoned Det. Somerset researches each sin in an effort to get inside the killer's mind, while his novice partner, Mills, scoffs at his efforts to unravel the case."},{"id":210577,"title":"Gone Girl","year":2014,"director":"David Fincher","runtime":149,"genres":["Thriller","Drama"],"studios":[],"frames":["https://image.tmdb.org/t/p/w1280/iWak7wT0j6ycCc8lKr4NBz9c7n5.jpg","https://image.tmdb.org/t/p/w1280/1ufic9NSdolkgNkQSAVjlVp0uqn.jpg","https://image.tmdb.org/t/p/w1280/x9ezMgOtDPqHatHDvxEG0ILb6Ie.jpg"],"overview":"With his wife's disappearance having become the focus of an intense media circus, a man sees the spotlight turned on him when it's suspected that he may not be innocent."},{"id":1726,"title":"Iron Man","year":2008,"director":"Jon Favreau","runtime":126,"genres":["Action","Sci-Fi"],"studios":["Marvel"],"frames":["https://image.tmdb.org/t/p/w1280/A1m5BJznmmsDyj25AnhDyFbBSJJ.jpg","https://image.tmdb.org/t/p/w1280/cKvDv2LpwVEqbdXWoQl4XgGN6le.jpg","https://image.tmdb.org/t/p/w1280/cyecB7godJ6kNHGONFjUyVN9OX5.jpg"],"overview":"After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil."},{"id":299534,"title":"Avengers: Endgame","year":2019,"director":"Joe Russo","runtime":181,"genres":["Action","Sci-Fi"],"studios":["Marvel"],"frames":["https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg","https://image.tmdb.org/t/p/w1280/9wXPKruA6bWYk2co5ix6fH59Qr8.jpg","https://image.tmdb.org/t/p/w1280/orjiB3oUIsyz60hoEqkiGpy5CeO.jpg"],"overview":"After the devastating events of Avengers: Infinity War, the universe is in ruins due to the efforts of the Mad Titan, Thanos. With the help of remaining allies, the Avengers must assemble once more in order to undo Thanos' actions and restore order to the universe once and for all, no matter what consequences may be in store."},{"id":118340,"title":"Guardians of the Galaxy","year":2014,"director":"James Gunn","runtime":121,"genres":["Action","Sci-Fi"],"studios":["Marvel"],"frames":["https://image.tmdb.org/t/p/w1280/uLtVbjvS1O7gXL8lUOwsFOH4man.jpg","https://image.tmdb.org/t/p/w1280/vmBSlRZYKfNdaDZ7wGkrSNbmdMI.jpg","https://image.tmdb.org/t/p/w1280/ko4N6wWp0UYlMmsVyfIfLyRAZtP.jpg"],"overview":"Light years from Earth, 26 years after being abducted, Peter Quill finds himself the prime target of a manhunt after discovering an orb wanted by Ronan the Accuser."},{"id":284054,"title":"Black Panther","year":2018,"director":"Ryan Coogler","runtime":135,"genres":["Action","Sci-Fi"],"studios":["Marvel"],"frames":["https://image.tmdb.org/t/p/w1280/b6ZJZHUdMEFECvGiDpJjlfUWela.jpg","https://image.tmdb.org/t/p/w1280/19Ed4XgjahPm4U8JT7SnntERIlt.jpg","https://image.tmdb.org/t/p/w1280/6ELJEzQJ3Y45HczvreC3dg0GV5R.jpg"],"overview":"King T'Challa returns home to the reclusive, technologically advanced African nation of Wakanda to serve as his country's new leader. However, T'Challa soon finds that he is challenged for the throne by factions within his own country as well as without. Using powers reserved to Wakandan kings, T'Challa assumes the Black Panther mantle to join with ex-girlfriend Nakia, the queen-mother, his princess-kid sister, members of the Dora Milaje (the Wakandan 'special forces') and an American secret agent, to prevent Wakanda from being dragged into a world war."},{"id":545611,"title":"Everything Everywhere All at Once","year":2022,"director":"Daniel Scheinert","runtime":140,"genres":["Sci-Fi","Comedy"],"studios":["A24"],"frames":["https://image.tmdb.org/t/p/w1280/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg","https://image.tmdb.org/t/p/w1280/ss0Os3uWJfQAENILHZUdX8Tt1OC.jpg","https://image.tmdb.org/t/p/w1280/tt79dbOPd9Z9ykEOpvckttgYXwH.jpg"],"overview":"An aging Chinese immigrant is swept up in an insane adventure, where she alone can save what's important to her by connecting with the lives she could have led in other universes."},{"id":376867,"title":"Moonlight","year":2016,"director":"Barry Jenkins","runtime":112,"genres":["Drama"],"studios":["A24"],"frames":["https://image.tmdb.org/t/p/w1280/jm1oD3eB08LImSwL1LrzF9AJQ5b.jpg","https://image.tmdb.org/t/p/w1280/A9KPbYTQvWsp51Lgz85ukVkFrKf.jpg","https://image.tmdb.org/t/p/w1280/humGWpoFMzYNHnX70iINsM6JUvw.jpg"],"overview":"The tender, heartbreaking story of a young man\u2019s struggle to find himself, told across three defining chapters in his life as he experiences the ecstasy, pain, and beauty of falling in love, while grappling with his own sexuality."},{"id":8587,"title":"The Lion King","year":1994,"director":"Roger Allers","runtime":89,"genres":["Animation","Drama"],"studios":["Disney"],"frames":["https://image.tmdb.org/t/p/w1280/wXsQvli6tWqja51pYxXNG1LFIGV.jpg","https://image.tmdb.org/t/p/w1280/6GF9uJs7AnbcJvyfoZyjZv063Oo.jpg","https://image.tmdb.org/t/p/w1280/q00H8EqULYSK74lgevMkhmGGLHn.jpg"],"overview":"Young lion prince Simba, eager to one day become king of the Pride Lands, grows up under the watchful eye of his father Mufasa; all the while his villainous uncle Scar conspires to take the throne for himself. Amid betrayal and tragedy, Simba must confront his past and find his rightful place in the Circle of Life."},{"id":109445,"title":"Frozen","year":2013,"director":"Jennifer Lee","runtime":102,"genres":["Animation","Fantasy"],"studios":["Disney"],"frames":["https://image.tmdb.org/t/p/w1280/cBeP4gkMmlPuCCZdTgCOPi1rUHZ.jpg","https://image.tmdb.org/t/p/w1280/rj58WQ9ImI0mYDptXdM7euX1Wjt.jpg","https://image.tmdb.org/t/p/w1280/u2bZhH3nTf0So0UIC1QxAqBvC07.jpg"],"overview":"Young princess Anna of Arendelle dreams about finding true love at her sister Elsa\u2019s coronation. Fate takes her on a dangerous journey in an attempt to end the eternal winter that has fallen over the kingdom. She's accompanied by ice delivery man Kristoff, his reindeer Sven, and snowman Olaf. On an adventure where she will find out what friendship, courage, family, and true love really means."},{"id":277834,"title":"Moana","year":2016,"director":"Ron Clements","runtime":107,"genres":["Animation","Fantasy"],"studios":["Disney"],"frames":["https://image.tmdb.org/t/p/w1280/8jjYA9Rz6aJhqXxUzTeX8M2VjD9.jpg","https://image.tmdb.org/t/p/w1280/qLVNZFHYUR6Li64He67SWl6BHQe.jpg","https://image.tmdb.org/t/p/w1280/iYLKMV7PIBtFmtygRrhSiyzcVsF.jpg"],"overview":"In Ancient Polynesia, when a terrible curse incurred by Maui reaches an impetuous Chieftain's daughter's island, she answers the Ocean's call to seek out the demigod to set things right."},{"id":808,"title":"Shrek","year":2001,"director":"Andrew Adamson","runtime":90,"genres":["Animation","Comedy"],"studios":["DreamWorks"],"frames":["https://image.tmdb.org/t/p/w1280/2Biv1mSzaaxWOqvcnDZn4GcYEAb.jpg","https://image.tmdb.org/t/p/w1280/sRvXNDItGlWCqtO3j6wks52FmbD.jpg","https://image.tmdb.org/t/p/w1280/bNTHSd3UqqLzIVwbDOGPnx3ScfF.jpg"],"overview":"It ain't easy bein' green -- especially if you're a likable (albeit smelly) ogre named Shrek. On a mission to retrieve a gorgeous princess from the clutches of a fire-breathing dragon, Shrek teams up with an unlikely compatriot -- a wisecracking donkey."},{"id":10191,"title":"How to Train Your Dragon","year":2010,"director":"Chris Sanders","runtime":98,"genres":["Animation","Fantasy"],"studios":["DreamWorks"],"frames":["https://image.tmdb.org/t/p/w1280/59vDC1BuEQvti24OMr0ZvtAK6R1.jpg","https://image.tmdb.org/t/p/w1280/kxklJL1v8MYEU5xdU6W5VvmBwVz.jpg","https://image.tmdb.org/t/p/w1280/aH9KWmXFMamXkHMgLjnQmSYjScL.jpg"],"overview":"As the son of a Viking leader on the cusp of manhood, shy Hiccup Horrendous Haddock III faces a rite of passage: he must kill a dragon to prove his warrior mettle. But after downing a feared dragon, he realizes that he no longer wants to destroy it, and instead befriends the beast \u2013 which he names Toothless \u2013 much to the chagrin of his warrior father."},{"id":9502,"title":"Kung Fu Panda","year":2008,"director":"Mark Osborne","runtime":90,"genres":["Animation","Comedy"],"studios":["DreamWorks"],"frames":["https://image.tmdb.org/t/p/w1280/qdthf9WrRDSaIkGVQGhhJ9pz1hn.jpg","https://image.tmdb.org/t/p/w1280/d1RHScaZc7I8j0lDke1c4AxI435.jpg","https://image.tmdb.org/t/p/w1280/uOoxc6Mgsw1WtoEXPzQypbNkTt2.jpg"],"overview":"Chosen by prophecy but doubted by all, Po is an unlikely choice for the mystical title of the Dragon Warrior\u2014a clumsy panda thrust into the world of kung fu as a deadly enemy threatens the Valley of Peace. Under reluctant guidance by Master Shifu and the Furious Five, Po must embrace who he is to unlock the power that no scroll can teach."}];
+
+/* ---------- data ---------- */
+const GENRES = ["Action","Sci-Fi","Animation","Horror","Comedy","Drama","Fantasy","Thriller"];
+const STUDIOS = ["Pixar","Studio Ghibli","Marvel","Disney","DreamWorks","A24","Warner Bros"];
+const BASE_POINTS = 1000, EXTRA_FRAME_COST = 150, HINT_COST = 100, WRONG_COST = 150;
+const TIME_BONUS_MAX = 200, ROUND_SECONDS = 60, MAX_GUESSES = 3;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function sample(arr,n){ return shuffle(arr).slice(0,n); }
+function fmtClock(totalSeconds){
+  totalSeconds = Math.max(0, Math.floor(totalSeconds));
+  const h = Math.floor(totalSeconds/3600), m = Math.floor((totalSeconds%3600)/60), s = totalSeconds%60;
+  const p = n => String(n).padStart(2,"0");
+  return h>0 ? p(h)+":"+p(m)+":"+p(s) : p(m)+":"+p(s);
+}
+function fmtRuntime(mins){
+  if(!mins) return "—";
+  const h = Math.floor(mins/60), m = mins%60;
+  return h>0 ? h+"h "+String(m).padStart(2,"0")+"m" : m+"m";
+}
+function parseTimestamp(str){
+  if(str==null) return null;
+  const clean = String(str).trim();
+  if(!clean) return null;
+  const parts = clean.split(":").map(p=>p.trim());
+  if(parts.some(p=>p==="" || !/^\d+$/.test(p))) return null;
+  if(parts.length===1) return parseInt(parts[0],10);           // seconds
+  if(parts.length===2) return parseInt(parts[0],10)*60 + parseInt(parts[1],10); // MM:SS
+  if(parts.length===3) return parseInt(parts[0],10)*3600 + parseInt(parts[1],10)*60 + parseInt(parts[2],10);
+  return null;
+}
+function normTitle(s){
+  return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()
+    .replace(/['’]/g,"").replace(/&/g," and ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()
+    .replace(/^the /,"");
+}
+function levenshtein(a,b){
+  // Optimal string alignment: substitutions, inserts, deletes cost 1,
+  // and one adjacent transposition (a common typo) also costs 1.
+  const m=a.length, n=b.length;
+  if(!m) return n; if(!n) return m;
+  let prev2=new Array(n+1), prev=new Array(n+1), cur=new Array(n+1);
+  for(let j=0;j<=n;j++) prev[j]=j;
+  for(let i=1;i<=m;i++){
+    cur[0]=i;
+    for(let j=1;j<=n;j++){
+      const cost = a[i-1]===b[j-1]?0:1;
+      cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+cost);
+      if(i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]){
+        cur[j]=Math.min(cur[j], prev2[j-2]+1);
+      }
+    }
+    const tmp=prev2; prev2=prev; prev=cur; cur=tmp;
+  }
+  return prev[n];
+}
+const ALIASES = {
+  "harry potter and the philosophers stone":["harry potter and the sorcerers stone","harry potter 1"],
+  "spider man into the spider verse":["into the spider verse","spiderverse","spider verse"],
+  "everything everywhere all at once":["everything everywhere"],
+  "lord of the rings the fellowship of the ring":["fellowship of the ring","lord of the rings 1"],
+};
+function titlesMatch(guess, title){
+  const g = normTitle(guess), t = normTitle(title);
+  if(!g) return false;
+  if(g===t) return true;
+  const aliases = ALIASES[t] || [];
+  if(aliases.includes(g)) return true;
+  if(g.length>=8 && (t.includes(g) || g.includes(t))) return true;
+  const d = levenshtein(g,t);
+  if(d<=1) return true;
+  if(t.length>10 && d<=2) return true;
+  return false;
+}
+
+/* ---------- state ---------- */
+const state = {
+  mode:"genre", category:null, difficulty:"casual", rounds:10,
+  order:[], roundIndex:0, current:null,
+  revealed:[false,false,false], hints:new Set(), wrongGuesses:0,
+  score:0, streak:0, bestStreak:0, correctCount:0,
+  roundOver:false, timeLeft:ROUND_SECONDS, timerId:null,
+  results:[], lastTs:null,
+};
+function poolFor(mode, category){
+  const key = mode==="genre" ? "genres" : "studios";
+  return MOVIES.filter(m => (m[key]||[]).includes(category));
+}
+function bestScore(){ return parseInt(localStorage.getItem("cineframe_best")||"0",10)||0; }
+function refreshBestBadge(){ $("#bestBadge").textContent = "Best: " + bestScore().toLocaleString(); }
+
+/* ---------- screens ---------- */
+function show(id){
+  ["screen-home","screen-game","screen-results"].forEach(s => { document.getElementById(s).hidden = (s!==id); });
+  window.scrollTo({top:0});
+}
+
+/* ---------- home ---------- */
+function renderCategories(){
+  const grid = $("#catGrid");
+  grid.innerHTML = "";
+  const list = state.mode==="genre" ? GENRES : STUDIOS;
+  list.forEach(name => {
+    const count = poolFor(state.mode, name).length;
+    const b = document.createElement("button");
+    b.type="button"; b.className="cat-btn" + (state.category===name ? " active" : "");
+    b.innerHTML = "";
+    const n = document.createElement("span"); n.className="cat-name"; n.textContent=name;
+    const c = document.createElement("span"); c.className="cat-count"; c.textContent = count + (count===1?" movie":" movies");
+    b.append(n,c);
+    b.addEventListener("click", () => {
+      state.category = name;
+      renderCategories();
+      updateStart();
+    });
+    grid.appendChild(b);
+  });
+}
+function updateStart(){
+  const btn = $("#startBtn");
+  const line = $("#pickedLine");
+  if(state.category){
+    btn.disabled = false;
+    btn.textContent = "Start — " + state.category;
+    const n = poolFor(state.mode, state.category).length;
+    line.innerHTML = "";
+    line.append(document.createTextNode("Playing "));
+    const b = document.createElement("b"); b.textContent = state.category;
+    line.append(b, document.createTextNode(" · " + n + " movies in this pool · " + state.rounds + " rounds · " + (state.difficulty==="casual"?"4 choices":"type the title")));
+  } else {
+    btn.disabled = true;
+    btn.textContent = "Choose a category to start";
+    line.textContent = "";
+  }
+}
+$("#modeGenre").addEventListener("click", () => {
+  state.mode="genre"; state.category=null;
+  $("#modeGenre").classList.add("active"); $("#modeStudio").classList.remove("active");
+  renderCategories(); updateStart();
+});
+$("#modeStudio").addEventListener("click", () => {
+  state.mode="studio"; state.category=null;
+  $("#modeStudio").classList.add("active"); $("#modeGenre").classList.remove("active");
+  renderCategories(); updateStart();
+});
+$$("[data-diff]").forEach(b => b.addEventListener("click", () => {
+  state.difficulty = b.dataset.diff;
+  $$("[data-diff]").forEach(x => x.classList.toggle("active", x===b));
+  updateStart();
+}));
+$$("[data-rounds]").forEach(b => b.addEventListener("click", () => {
+  state.rounds = parseInt(b.dataset.rounds,10);
+  $$("[data-rounds]").forEach(x => x.classList.toggle("active", x===b));
+  updateStart();
+}));
+$("#howBtn").addEventListener("click", () => {
+  show("screen-home");
+  document.getElementById("howto").scrollIntoView({behavior:"smooth"});
+});
+$("#startBtn").addEventListener("click", startGame);
+
+/* ---------- game setup ---------- */
+function startGame(){
+  if(!state.category) return;
+  const pool = poolFor(state.mode, state.category);
+  let order = shuffle(pool);
+  while(order.length < state.rounds){ order = order.concat(shuffle(pool)); }
+  state.order = order.slice(0, state.rounds);
+  state.roundIndex = 0; state.score = 0; state.streak = 0; state.bestStreak = 0;
+  state.correctCount = 0; state.results = [];
+  show("screen-game");
+  renderRound();
+}
+function currentMaxPoints(){
+  const extraFrames = state.revealed.filter(Boolean).length - 1;
+  const cost = Math.max(0,extraFrames)*EXTRA_FRAME_COST + state.hints.size*HINT_COST + state.wrongGuesses*WRONG_COST;
+  return Math.max(100, BASE_POINTS - cost);
+}
+function renderRound(){
+  const movie = state.order[state.roundIndex];
+  state.current = movie;
+  state.revealed = [false,false,false];
+  state.hints = new Set();
+  state.wrongGuesses = 0;
+  state.roundOver = false;
+  state.timeLeft = ROUND_SECONDS;
+  state.lastTs = null;
+
+  $("#hudRound").textContent = (state.roundIndex+1) + "/" + state.rounds;
+  $("#hudScore").textContent = state.score.toLocaleString();
+  $("#hudStreak").textContent = "×" + state.streak;
+  $("#hudCat").textContent = state.category + " · " + (state.difficulty==="casual"?"Casual":"Cinephile");
+
+  const img = $("#frameImg");
+  img.hidden = true; img.removeAttribute("src");
+  $("#stageEmpty").hidden = false;
+  $("#frameBadge").hidden = true;
+  $("#frameCount").hidden = true;
+  $("#tlFill").style.width = "0%";
+  $("#tlMarks").innerHTML = "";
+  $("#tsInput").value = "";
+  $("#tsInput").disabled = false;
+  $("#peekBtn").disabled = false;
+  $("#scrub").value = 0; $("#scrub").disabled = false;
+  $$(".quick-row [data-third]").forEach(b => b.disabled = false);
+  $("#tsError").hidden = true;
+  $("#hintArea").innerHTML = "";
+  ["hintYear","hintDirector","hintRuntime"].forEach(id => { document.getElementById(id).disabled = false; });
+  $("#answerPanel").hidden = true;
+  $("#answerPanel").innerHTML = "";
+  $("#skipBtn").disabled = false;
+  updatePointsLine();
+  updatePeeksLeft();
+  renderGuessArea();
+  startTimer();
+}
+function updatePointsLine(){
+  $("#pointsLine").innerHTML = "";
+  const el = $("#pointsLine");
+  el.append(document.createTextNode("This round is worth up to "));
+  const b = document.createElement("b"); b.textContent = currentMaxPoints().toLocaleString() + " pts";
+  el.append(b, document.createTextNode(" (+ up to 200 speed bonus). Reveal a frame to start."));
+}
+function updatePeeksLeft(){
+  const left = 3 - state.revealed.filter(Boolean).length;
+  $("#peeksLeft").textContent = left + (left===1 ? " frame left" : " frames left") + " this round";
+}
+function frameIndexFor(tsSeconds){
+  const total = (state.current.runtime||120)*60;
+  return Math.min(2, Math.floor((tsSeconds/total)*3));
+}
+function revealFrame(tsSeconds){
+  const err = $("#tsError");
+  const total = (state.current.runtime||120)*60;
+  if(tsSeconds==null || isNaN(tsSeconds)){ err.textContent = "Type a timestamp like 00:42:17 or 42:17."; err.hidden=false; return; }
+  if(tsSeconds<0 || tsSeconds>=total){
+    err.textContent = "That timestamp is past the end of this film. Try an earlier moment.";
+    err.hidden=false; return;
+  }
+  err.hidden = true;
+  const idx = frameIndexFor(tsSeconds);
+  const isNew = !state.revealed[idx];
+  state.revealed[idx] = true;
+  state.lastTs = tsSeconds;
+
+  const img = $("#frameImg");
+  img.src = state.current.frames[idx];
+  img.hidden = false;
+  $("#stageEmpty").hidden = true;
+  $("#frameBadge").hidden = false;
+  $("#badgeTs").textContent = fmtClock(tsSeconds);
+  $("#frameCount").hidden = false;
+  $("#frameCount").textContent = "Frame " + (idx+1) + " of 3";
+
+  const pct = Math.min(100, (tsSeconds/total)*100);
+  $("#tlFill").style.width = pct + "%";
+  const marks = $("#tlMarks");
+  marks.innerHTML = "";
+  state.revealed.forEach((on,i) => {
+    if(!on) return;
+    const m = document.createElement("span");
+    m.className = "tl-mark";
+    m.style.left = ((i+0.5)/3*100) + "%";
+    marks.appendChild(m);
+  });
+  $("#scrub").value = Math.round((tsSeconds/total)*1000);
+  if(isNew) updatePointsLine();
+  updatePeeksLeft();
+  if(state.revealed.every(Boolean)){
+    $("#peekBtn").disabled = true;
+    $$(".quick-row [data-third]").forEach(b => b.disabled = true);
+  }
+}
+$("#peekBtn").addEventListener("click", () => revealFrame(parseTimestamp($("#tsInput").value)));
+$("#tsInput").addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); revealFrame(parseTimestamp(e.target.value)); } });
+$("#scrub").addEventListener("input", e => {
+  const total = (state.current.runtime||120)*60;
+  const ts = Math.round((parseInt(e.target.value,10)/1000)*total);
+  $("#tsInput").value = fmtClock(ts);
+});
+$("#scrub").addEventListener("change", e => {
+  const total = (state.current.runtime||120)*60;
+  revealFrame(Math.round((parseInt(e.target.value,10)/1000)*total));
+});
+$$(".quick-row [data-third]").forEach(b => b.addEventListener("click", () => {
+  const total = (state.current.runtime||120)*60;
+  const third = parseInt(b.dataset.third,10);
+  const lo = Math.floor(total*third/3), hi = Math.floor(total*(third+1)/3)-1;
+  const ts = lo + Math.floor(Math.random()*Math.max(1,(hi-lo)));
+  $("#tsInput").value = fmtClock(ts);
+  revealFrame(ts);
+}));
+
+/* ---------- hints ---------- */
+function useHint(kind){
+  if(state.roundOver || state.hints.has(kind)) return;
+  state.hints.add(kind);
+  const area = $("#hintArea");
+  const chip = document.createElement("span");
+  if(kind==="year") chip.textContent = "Year: " + state.current.year;
+  if(kind==="director") chip.textContent = "Director: " + state.current.director;
+  if(kind==="runtime") chip.textContent = "Runtime: " + fmtRuntime(state.current.runtime);
+  area.appendChild(chip);
+  document.getElementById("hint"+kind[0].toUpperCase()+kind.slice(1)).disabled = true;
+  updatePointsLine();
+}
+$("#hintYear").addEventListener("click", () => useHint("year"));
+$("#hintDirector").addEventListener("click", () => useHint("director"));
+$("#hintRuntime").addEventListener("click", () => useHint("runtime"));
+
+/* ---------- guessing ---------- */
+function renderGuessArea(){
+  const area = $("#guessArea");
+  area.innerHTML = "";
+  if(state.difficulty==="casual"){
+    const pool = poolFor(state.mode, state.category).filter(m => m.id!==state.current.id);
+    let distractors = sample(pool, 3);
+    if(distractors.length<3){
+      const rest = MOVIES.filter(m => m.id!==state.current.id && !distractors.some(d=>d.id===m.id));
+      distractors = distractors.concat(sample(rest, 3-distractors.length));
+    }
+    const options = shuffle([state.current].concat(distractors));
+    const box = document.createElement("div");
+    box.className = "choices";
+    options.forEach(opt => {
+      const b = document.createElement("button");
+      b.type="button"; b.className="choice"; b.textContent = opt.title + " (" + opt.year + ")";
+      b.addEventListener("click", () => handleGuess(opt.title, b));
+      box.appendChild(b);
+    });
+    area.appendChild(box);
+  } else {
+    const row = document.createElement("div");
+    row.className = "type-row";
+    const input = document.createElement("input");
+    input.id = "guessInput"; input.placeholder = "Type the movie title…"; input.setAttribute("list","titleList");
+    input.autocomplete = "off"; input.spellcheck = false;
+    const dl = document.createElement("datalist");
+    dl.id = "titleList";
+    poolFor(state.mode, state.category).forEach(m => {
+      const o = document.createElement("option"); o.value = m.title; dl.appendChild(o);
+    });
+    const btn = document.createElement("button");
+    btn.type="button"; btn.className="btn primary"; btn.id="guessBtn"; btn.textContent="Guess";
+    btn.addEventListener("click", () => handleGuess(input.value, null));
+    input.addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); handleGuess(input.value, null); } });
+    row.append(input, btn);
+    const att = document.createElement("p");
+    att.className = "attempts"; att.id = "attemptsLine";
+    att.textContent = MAX_GUESSES + " guesses left this round.";
+    area.append(row, dl, att);
+  }
+}
+function handleGuess(text, buttonEl){
+  if(state.roundOver) return;
+  if(!state.revealed.some(Boolean)){
+    const err = $("#tsError");
+    err.textContent = "Reveal a frame first — type a timestamp above.";
+    err.hidden = false;
+    return;
+  }
+  const correct = titlesMatch(text, state.current.title);
+  if(correct){
+    endRound(true, "correct");
+  } else {
+    state.wrongGuesses++;
+    if(buttonEl){ buttonEl.disabled = true; buttonEl.classList.add("wrong"); }
+    const att = $("#attemptsLine");
+    if(att) att.textContent = (MAX_GUESSES - state.wrongGuesses) + (MAX_GUESSES - state.wrongGuesses===1 ? " guess left" : " guesses left") + " this round.";
+    updatePointsLine();
+    if(state.wrongGuesses >= MAX_GUESSES){
+      endRound(false, "guesses");
+    } else {
+      const err = $("#tsError");
+      err.textContent = "Not that one — try again.";
+      err.hidden = false;
+    }
+  }
+}
+
+/* ---------- timer ---------- */
+function startTimer(){
+  stopTimer();
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if(state.timeLeft<=0){ stopTimer(); endRound(false, "time"); }
+  }, 1000);
+}
+function stopTimer(){ if(state.timerId){ clearInterval(state.timerId); state.timerId=null; } }
+function updateTimerUI(){
+  $("#timerText").textContent = state.timeLeft + "s";
+  const bar = $("#timerBar");
+  bar.style.width = (state.timeLeft/ROUND_SECONDS*100) + "%";
+  bar.classList.toggle("low", state.timeLeft<=10);
+}
+
+/* ---------- round end / results ---------- */
+function endRound(correct, reason){
+  if(state.roundOver) return;
+  state.roundOver = true;
+  stopTimer();
+  $("#tsInput").disabled = true; $("#peekBtn").disabled = true; $("#scrub").disabled = true;
+  $$(".quick-row [data-third]").forEach(b => b.disabled = true);
+  ["hintYear","hintDirector","hintRuntime"].forEach(id => { document.getElementById(id).disabled = true; });
+  $("#skipBtn").disabled = true;
+  $$("#guessArea button").forEach(b => b.disabled = true);
+  const gi = $("#guessInput"); if(gi) gi.disabled = true;
+
+  let points = 0;
+  if(correct){
+    const timeBonus = Math.round((state.timeLeft/ROUND_SECONDS)*TIME_BONUS_MAX);
+    points = currentMaxPoints() + timeBonus;
+    state.score += points;
+    state.streak++;
+    state.bestStreak = Math.max(state.bestStreak, state.streak);
+    state.correctCount++;
+  } else {
+    state.streak = 0;
+  }
+  state.results.push({movie: state.current, correct, points, reason});
+  $("#hudScore").textContent = state.score.toLocaleString();
+  $("#hudStreak").textContent = "×" + state.streak;
+
+  const panel = $("#answerPanel");
+  panel.hidden = false;
+  panel.className = "answer " + (correct ? "correct" : "missed");
+  panel.innerHTML = "";
+  const h = document.createElement("h3");
+  h.textContent = correct ? "Correct — " + state.current.title : "That was " + state.current.title;
+  const meta = document.createElement("p");
+  meta.textContent = state.current.year + " · Directed by " + state.current.director + " · " + fmtRuntime(state.current.runtime) + " · " + state.current.genres.join(", ");
+  const pts = document.createElement("p");
+  pts.className = "pts";
+  pts.textContent = correct
+    ? "+" + points.toLocaleString() + " pts"
+    : (reason==="time" ? "Time ran out — 0 pts" : reason==="guesses" ? "Out of guesses — 0 pts" : "Skipped — 0 pts");
+  const next = document.createElement("button");
+  next.type = "button"; next.className = "btn primary";
+  next.textContent = state.roundIndex+1 < state.rounds ? "Next round" : "See my results";
+  next.addEventListener("click", () => {
+    if(state.roundIndex+1 < state.rounds){ state.roundIndex++; renderRound(); }
+    else showResults();
+  });
+  panel.append(h, meta, pts, next);
+}
+$("#skipBtn").addEventListener("click", () => { if(!state.roundOver) endRound(false, "skip"); });
+$("#quitBtn").addEventListener("click", () => { stopTimer(); show("screen-home"); renderCategories(); updateStart(); });
+
+function showResults(){
+  show("screen-results");
+  const maxPossible = state.rounds * (BASE_POINTS + TIME_BONUS_MAX);
+  const pct = state.score / maxPossible;
+  let rank, blurb;
+  if(pct>=0.85){ rank="Projectionist"; blurb="You run the booth. Almost nothing gets past you."; }
+  else if(pct>=0.65){ rank="Film Buff"; blurb="Strong eye. A few frames were all you needed."; }
+  else if(pct>=0.40){ rank="Regular at the cinema"; blurb="Solid. A few more late-night rewatches and you are there."; }
+  else { rank="Casual Viewer"; blurb="The trailers were the best part this time. Run it back."; }
+  const isBest = state.score > bestScore();
+  if(isBest) localStorage.setItem("cineframe_best", String(state.score));
+  refreshBestBadge();
+
+  $("#resultTitle").textContent = isBest ? "New best score!" : "Your score";
+  $("#finalScore").textContent = state.score.toLocaleString();
+  $("#resultRank").textContent = rank;
+  $("#resultSub").textContent = blurb + " · " + state.category + " · " + (state.difficulty==="casual"?"Casual":"Cinephile") + " · " + state.rounds + " rounds.";
+  const stats = $("#resultStats");
+  stats.innerHTML = "";
+  const mk = (v,k) => {
+    const d = document.createElement("div"); d.className="stat";
+    const vv = document.createElement("div"); vv.className="v"; vv.textContent=v;
+    const kk = document.createElement("div"); kk.className="k"; kk.textContent=k;
+    d.append(vv,kk); return d;
+  };
+  stats.append(
+    mk(state.correctCount + "/" + state.rounds, "correct"),
+    mk("×" + state.bestStreak, "best streak"),
+    mk(Math.round(state.correctCount/state.rounds*100) + "%", "accuracy")
+  );
+  const list = $("#roundList");
+  list.innerHTML = "";
+  state.results.forEach((r,i) => {
+    const li = document.createElement("li");
+    const left = document.createElement("div"); left.className="r-title";
+    const b = document.createElement("b"); b.textContent = (i+1) + ". " + r.movie.title;
+    const s = document.createElement("span");
+    s.textContent = r.movie.year + " · " + r.movie.director + (r.correct ? " · correct" : " · missed");
+    left.append(b,s);
+    const pts = document.createElement("span");
+    pts.className = "r-pts" + (r.points===0 ? " zero" : "");
+    pts.textContent = r.points>0 ? "+" + r.points.toLocaleString() : "0";
+    li.append(left, pts);
+    list.appendChild(li);
+  });
+  $("#copyNote").textContent = "";
+}
+$("#againBtn").addEventListener("click", startGame);
+$("#changeBtn").addEventListener("click", () => { show("screen-home"); renderCategories(); updateStart(); });
+$("#copyBtn").addEventListener("click", async () => {
+  const text = "CineFrame — I scored " + state.score.toLocaleString() + " guessing " + state.correctCount + "/" + state.rounds +
+    " movies from a single frame (" + state.category + ", " + (state.difficulty==="casual"?"Casual":"Cinephile") + "). Can you beat it?";
+  try { await navigator.clipboard.writeText(text); $("#copyNote").textContent = "Copied — paste it anywhere to challenge someone."; }
+  catch(e){ $("#copyNote").textContent = text; }
+});
+
+/* ---------- init ---------- */
+renderCategories();
+updateStart();
+refreshBestBadge();
+</script>
+</body>
+</html>

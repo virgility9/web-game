@@ -1,0 +1,824 @@
+[
+  {
+    "id": 27205,
+    "title": "Inception",
+    "year": 2010,
+    "director": "Christopher Nolan",
+    "runtime": 148,
+    "genres": [
+      "Sci-Fi",
+      "Action"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg",
+      "https://image.tmdb.org/t/p/w1280/ii8QGacT3MXESqBckQlyrATY0lT.jpg",
+      "https://image.tmdb.org/t/p/w1280/s3TBrRGB1iav7gFOCNx3H31MoES.jpg"
+    ],
+    "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious."
+  },
+  {
+    "id": 157336,
+    "title": "Interstellar",
+    "year": 2014,
+    "director": "Christopher Nolan",
+    "runtime": 169,
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/8sNiAPPYU14PUepFNeSNGUTiHW.jpg",
+      "https://image.tmdb.org/t/p/w1280/vgnoBSVzWAV9sNQUORaDGvDp7wx.jpg",
+      "https://image.tmdb.org/t/p/w1280/5XNQBqnBwPA9yT0jZ0p3s8bbLh0.jpg"
+    ],
+    "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage."
+  },
+  {
+    "id": 155,
+    "title": "The Dark Knight",
+    "year": 2008,
+    "director": "Christopher Nolan",
+    "runtime": 152,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/cfT29Im5VDvjE0RpyKOSdCKZal7.jpg",
+      "https://image.tmdb.org/t/p/w1280/dqK9Hag1054tghRQSqLSfrkvQnA.jpg",
+      "https://image.tmdb.org/t/p/w1280/6SfX1p5G4EEEDnEulFJeSxgbtSV.jpg"
+    ],
+    "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker."
+  },
+  {
+    "id": 76341,
+    "title": "Mad Max: Fury Road",
+    "year": 2015,
+    "director": "George Miller",
+    "runtime": 121,
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/l0eIS009XtEO80aC6zjM3o3AkEl.jpg",
+      "https://image.tmdb.org/t/p/w1280/uT895WNwm0aIJRtGizcQhrejWUo.jpg",
+      "https://image.tmdb.org/t/p/w1280/n6vWE0bXq4ImAM00iM5gWyORNSM.jpg"
+    ],
+    "overview": "An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken, and most everyone is crazed fighting for the necessities of life. Within this world exist two rebels on the run who just might be able to restore order."
+  },
+  {
+    "id": 245891,
+    "title": "John Wick",
+    "year": 2014,
+    "director": "Chad Stahelski",
+    "runtime": 101,
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/ff2ti5DkA9UYLzyqhQfI2kZqEuh.jpg",
+      "https://image.tmdb.org/t/p/w1280/7dzngS8pLkGJpyeskCFcjPO9qLF.jpg",
+      "https://image.tmdb.org/t/p/w1280/eD7FnB7LLrBV5ewjdGLYTAoV9Mv.jpg"
+    ],
+    "overview": "Ex-hitman John Wick comes out of retirement to track down the gangsters that took everything from him."
+  },
+  {
+    "id": 361743,
+    "title": "Top Gun: Maverick",
+    "year": 2022,
+    "director": "Joseph Kosinski",
+    "runtime": 131,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/AaV1YIdWKnjAIAOe8UUKBFm327v.jpg",
+      "https://image.tmdb.org/t/p/w1280/5AcP07WJl1VZbnloLZrMVgYjR2s.jpg",
+      "https://image.tmdb.org/t/p/w1280/kBSSbN1sOiJtXjAGVZXxHJR9Kox.jpg"
+    ],
+    "overview": "After more than thirty years of service as one of the Navy\u2019s top aviators, and dodging the advancement in rank that would ground him, Pete \u201cMaverick\u201d Mitchell finds himself training a detachment of TOP GUN graduates for a specialized mission the likes of which no living pilot has ever seen."
+  },
+  {
+    "id": 335984,
+    "title": "Blade Runner 2049",
+    "year": 2017,
+    "director": "Denis Villeneuve",
+    "runtime": 164,
+    "genres": [
+      "Sci-Fi",
+      "Drama"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/gNdLJU9TxrpGx4dkZidjys3fyy0.jpg",
+      "https://image.tmdb.org/t/p/w1280/mVr0UiqyltcfqxbAUcLl9zWL8ah.jpg",
+      "https://image.tmdb.org/t/p/w1280/3bWUP9kyf9BxVc0hmZdqXB2w4UP.jpg"
+    ],
+    "overview": "Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what's left of society into chaos. K's discovery leads him on a quest to find Rick Deckard, a former LAPD blade runner who has been missing for 30 years."
+  },
+  {
+    "id": 438631,
+    "title": "Dune",
+    "year": 2021,
+    "director": "Denis Villeneuve",
+    "runtime": 155,
+    "genres": [
+      "Sci-Fi",
+      "Fantasy"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/xS0g3s4blsiPmtpjjb7chFjI1ip.jpg",
+      "https://image.tmdb.org/t/p/w1280/h61Kc0NC7d90jNwXfBx5js7DnSQ.jpg",
+      "https://image.tmdb.org/t/p/w1280/qVgZu5BTx6pu4owCvVOm4zjTfOi.jpg"
+    ],
+    "overview": "Paul Atreides, a brilliant and gifted young man born into a great destiny beyond his understanding, must travel to the most dangerous planet in the universe to ensure the future of his family and his people. As malevolent forces explode into conflict over the planet's exclusive supply of the most precious resource in existence - a commodity capable of unlocking humanity's greatest potential - only those who can conquer their fear will survive."
+  },
+  {
+    "id": 862,
+    "title": "Toy Story",
+    "year": 1995,
+    "director": "John Lasseter",
+    "runtime": 81,
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "studios": [
+      "Pixar",
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/8AqWECiUHnz1Crj69uB9vhiK9Le.jpg",
+      "https://image.tmdb.org/t/p/w1280/HAL8AHcfFB8QRcRpFi5DCyR0i8.jpg",
+      "https://image.tmdb.org/t/p/w1280/39QpDXKtzVP4gkGxZIkjJNkOTWr.jpg"
+    ],
+    "overview": "Led by Woody, Andy's toys live happily in his room until Andy's birthday brings Buzz Lightyear onto the scene. Afraid of losing his place in Andy's heart, Woody plots against Buzz. But when circumstances separate Buzz and Woody from their owner, the duo eventually learns to put aside their differences."
+  },
+  {
+    "id": 129,
+    "title": "Spirited Away",
+    "year": 2001,
+    "director": "Hayao Miyazaki",
+    "runtime": 125,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Studio Ghibli"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/dyJvKsNs2KP8qQnAXbRwDjblViy.jpg",
+      "https://image.tmdb.org/t/p/w1280/m4TUa2ciEWSlk37rOsjiSIvZDXE.jpg",
+      "https://image.tmdb.org/t/p/w1280/bVggfCvAPnFalIctxgpaCRTF97z.jpg"
+    ],
+    "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had to free her family."
+  },
+  {
+    "id": 324857,
+    "title": "Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "director": "Bob Persichetti",
+    "runtime": 117,
+    "genres": [
+      "Animation",
+      "Action"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/1ntePsIqeklfmrQJqZPncCydsqY.jpg",
+      "https://image.tmdb.org/t/p/w1280/qGQf2OHIkoh89K8XeKQzhxczf96.jpg",
+      "https://image.tmdb.org/t/p/w1280/b9YkKJcW3pPaXgMZu9uoT7v9yRB.jpg"
+    ],
+    "overview": "Struggling to find his place in the world while juggling school and family, Brooklyn teenager Miles Morales is unexpectedly bitten by a radioactive spider and develops unfathomable powers just like the one and only Spider-Man. While wrestling with the implications of his new abilities, Miles discovers a super collider created by the madman Wilson \"Kingpin\" Fisk, causing others from across the Spider-Verse to be inadvertently transported to his dimension."
+  },
+  {
+    "id": 354912,
+    "title": "Coco",
+    "year": 2017,
+    "director": "Lee Unkrich",
+    "runtime": 105,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Pixar",
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/g7CHF8gTLGooTbP4GznIGwaqAGL.jpg",
+      "https://image.tmdb.org/t/p/w1280/bnkf3C2ZMF6i7MLOemWqEHDMqfh.jpg",
+      "https://image.tmdb.org/t/p/w1280/lxfCCC41yC4KEHBYtB7E0YsWA9c.jpg"
+    ],
+    "overview": "Despite his family\u2019s baffling generations-old ban on music, Miguel dreams of becoming an accomplished musician like his idol, Ernesto de la Cruz. Desperate to prove his talent, Miguel finds himself in the stunning and colorful Land of the Dead following a mysterious chain of events. Along the way, he meets charming trickster Hector, and together, they set off on an extraordinary journey to unlock the real story behind Miguel's family history."
+  },
+  {
+    "id": 14160,
+    "title": "Up",
+    "year": 2009,
+    "director": "Pete Docter",
+    "runtime": 96,
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "studios": [
+      "Pixar",
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/hGGC9gKo7CFE3fW07RA587e5kol.jpg",
+      "https://image.tmdb.org/t/p/w1280/vmU4aluI4SYiPIYC5ghqXAu29tK.jpg",
+      "https://image.tmdb.org/t/p/w1280/mH9IXGi80ySUDkxl7uwsKNwqcyC.jpg"
+    ],
+    "overview": "Carl Fredricksen spent his entire life dreaming of exploring the globe and experiencing life to its fullest. But at age 78, life seems to have passed him by, until a twist of fate (and a persistent 8-year old Wilderness Explorer named Russell) gives him a new lease on life."
+  },
+  {
+    "id": 150540,
+    "title": "Inside Out",
+    "year": 2015,
+    "director": "Pete Docter",
+    "runtime": 95,
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "studios": [
+      "Pixar",
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/jJKZaTBNenlFclQyjrnvzkRmvWE.jpg",
+      "https://image.tmdb.org/t/p/w1280/j29ekbcLpBvxnGk6LjdTc2EI5SA.jpg",
+      "https://image.tmdb.org/t/p/w1280/o3i6AfTcWAuNvzAUV3q5lOmi6Gx.jpg"
+    ],
+    "overview": "When 11-year-old Riley moves to a new city, her Emotions team up to help her through the transition. Joy, Fear, Anger, Disgust and Sadness work together, but when Joy and Sadness get lost, they must journey through unfamiliar places to get back home."
+  },
+  {
+    "id": 8392,
+    "title": "My Neighbor Totoro",
+    "year": 1988,
+    "director": "Hayao Miyazaki",
+    "runtime": 86,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Studio Ghibli"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/zkThiZAaAie8Lw7RAc5yPTOewBV.jpg",
+      "https://image.tmdb.org/t/p/w1280/95ozIP0A2fKaAXxwDxUEVn74Iux.jpg",
+      "https://image.tmdb.org/t/p/w1280/fxYazFVeOCHpHwuqGuiqcCTw162.jpg"
+    ],
+    "overview": "Two sisters move to the country with their father in order to be closer to their hospitalized mother, and discover the surrounding trees are inhabited by Totoros, magical spirits of the forest. When the youngest runs away from home, the older sister seeks help from the spirits to find her."
+  },
+  {
+    "id": 128,
+    "title": "Princess Mononoke",
+    "year": 1997,
+    "director": "Hayao Miyazaki",
+    "runtime": 134,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Studio Ghibli"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/gl0jzn4BupSbL2qMVeqrjKkF9Js.jpg",
+      "https://image.tmdb.org/t/p/w1280/sXV0NVLtyEsOdaEXnMcRGwUhIi0.jpg",
+      "https://image.tmdb.org/t/p/w1280/mpNd0rTVrp6vHJ9Je7wSa3zC8JS.jpg"
+    ],
+    "overview": "Ashitaka, a prince of the disappearing Emishi people, is cursed by a demonized boar god and must journey to the west to find a cure. Along the way, he encounters San, a young human woman fighting to protect the forest, and Lady Eboshi, who is trying to destroy it. Ashitaka must find a way to bring balance to this conflict."
+  },
+  {
+    "id": 4935,
+    "title": "Howl's Moving Castle",
+    "year": 2004,
+    "director": "Hayao Miyazaki",
+    "runtime": 119,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Studio Ghibli"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/nv5wwZou159v5OC61i4ElR7OqyY.jpg",
+      "https://image.tmdb.org/t/p/w1280/iuFbU5jiNh8DAxLBGifZCvv3KmB.jpg",
+      "https://image.tmdb.org/t/p/w1280/xqaN2WYQclQlqvKvsOcNgOx2vRn.jpg"
+    ],
+    "overview": "Sophie, a young milliner, is turned into an elderly woman by a witch who enters her shop and curses her. She encounters a wizard named Howl and gets caught up in his resistance to fighting for the king."
+  },
+  {
+    "id": 419430,
+    "title": "Get Out",
+    "year": 2017,
+    "director": "Jordan Peele",
+    "runtime": 104,
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "studios": [
+      "A24"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/bBQHALHRAaaORlPNXv7fNcRXYdx.jpg",
+      "https://image.tmdb.org/t/p/w1280/o8dPH0ZSIyyViP6rjRX1djwCUwI.jpg",
+      "https://image.tmdb.org/t/p/w1280/vZ7EVk7FaNEWYqlVWbFLHP8Z0LU.jpg"
+    ],
+    "overview": "Chris and his girlfriend Rose go upstate to visit her parents for the weekend. At first, Chris reads the family's overly accommodating behavior as nervous attempts to deal with their daughter's interracial relationship, but as the weekend progresses, a series of increasingly disturbing discoveries lead him to a truth that he never could have imagined."
+  },
+  {
+    "id": 447332,
+    "title": "A Quiet Place",
+    "year": 2018,
+    "director": "John Krasinski",
+    "runtime": 91,
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/nHRUtBwFNnNN70vcQ7lAsjc2T6S.jpg",
+      "https://image.tmdb.org/t/p/w1280/iD8g4vLN0gnsaOP28oGcww0yhGH.jpg",
+      "https://image.tmdb.org/t/p/w1280/nIrDm42dy5PaXtUAzUfPmxM4mQm.jpg"
+    ],
+    "overview": "A family is forced to live in silence while hiding from creatures that hunt by sound."
+  },
+  {
+    "id": 493922,
+    "title": "Hereditary",
+    "year": 2018,
+    "director": "Ari Aster",
+    "runtime": 128,
+    "genres": [
+      "Horror",
+      "Drama"
+    ],
+    "studios": [
+      "A24"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/4DUoPZOHdPuROP4nyEIsPaMIiQl.jpg",
+      "https://image.tmdb.org/t/p/w1280/pS9Aub8MPyQbENblGD8mHeaqMuv.jpg",
+      "https://image.tmdb.org/t/p/w1280/k7zVyMERxS5NDucr0kuzqlu0f4O.jpg"
+    ],
+    "overview": "When the matriarch of the Graham family passes away, her daughter begins to unravel cryptic and increasingly terrifying secrets about her ancestry."
+  },
+  {
+    "id": 138843,
+    "title": "The Conjuring",
+    "year": 2013,
+    "director": "James Wan",
+    "runtime": 112,
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/ecKQlAEG95k62SMGhvX83oEqANK.jpg",
+      "https://image.tmdb.org/t/p/w1280/aQCCpAIdWAp6wyFgjMry4okwrZo.jpg",
+      "https://image.tmdb.org/t/p/w1280/aXI5CyVIWriraQfY3UQlCHK4QW8.jpg"
+    ],
+    "overview": "Paranormal investigators Ed and Lorraine Warren work to help a family terrorized by a dark presence in their farmhouse. Forced to confront a powerful entity, the Warrens find themselves caught in the most terrifying case of their lives."
+  },
+  {
+    "id": 120467,
+    "title": "The Grand Budapest Hotel",
+    "year": 2014,
+    "director": "Wes Anderson",
+    "runtime": 100,
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/jK65srQczOKTpW62wPxwwKztGgE.jpg",
+      "https://image.tmdb.org/t/p/w1280/9udCLTxTFl28RxnK8Q05E154ZGa.jpg",
+      "https://image.tmdb.org/t/p/w1280/xHDynIimfsgj0ZOs0j5ma8v1vmM.jpg"
+    ],
+    "overview": "The Grand Budapest Hotel tells of a legendary concierge at a famous European hotel between the wars and his friendship with a young employee who becomes his trusted prot\u00e9g\u00e9. The story involves the theft and recovery of a priceless Renaissance painting, the battle for an enormous family fortune and the slow and then sudden upheavals that transformed Europe during the first half of the 20th century."
+  },
+  {
+    "id": 496243,
+    "title": "Parasite",
+    "year": 2019,
+    "director": "Bong Joon Ho",
+    "runtime": 133,
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/hiKmpZMGZsrkA3cdce8a7Dpos1j.jpg",
+      "https://image.tmdb.org/t/p/w1280/TU9NIjwzjoKPwQHoHshkFcQUCG.jpg",
+      "https://image.tmdb.org/t/p/w1280/8eihUxjQsJ7WvGySkVMC0EwbPAD.jpg"
+    ],
+    "overview": "All unemployed, Ki-taek's family takes peculiar interest in the wealthy and glamorous Parks for their livelihood until they get entangled in an unexpected incident."
+  },
+  {
+    "id": 313369,
+    "title": "La La Land",
+    "year": 2016,
+    "director": "Damien Chazelle",
+    "runtime": 129,
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/nlPCdZlHtRNcF6C9hzUH4ebmV1w.jpg",
+      "https://image.tmdb.org/t/p/w1280/2wmDyHz4gvF6m51IQZJnJzlLsnz.jpg",
+      "https://image.tmdb.org/t/p/w1280/rVRtRE6HJ5xbdo5jd9aTT8tEVaF.jpg"
+    ],
+    "overview": "Mia, an aspiring actress, serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars, but as success mounts they are faced with decisions that begin to fray the fragile fabric of their love affair, and the dreams they worked so hard to maintain in each other threaten to rip them apart."
+  },
+  {
+    "id": 278,
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "director": "Frank Darabont",
+    "runtime": 142,
+    "genres": [
+      "Drama"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/jFkuJbWsciMwgcpOEkJIlxTElEp.jpg",
+      "https://image.tmdb.org/t/p/w1280/v8xVDqt8uCul3c3mgx4VpGCwxJC.jpg",
+      "https://image.tmdb.org/t/p/w1280/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg"
+    ],
+    "overview": "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at the Shawshank prison, where he puts his accounting skills to work for an amoral warden. During his long stretch in prison, Dufresne comes to be admired by the other inmates -- including an older prisoner named Red -- for his integrity and unquenchable sense of hope."
+  },
+  {
+    "id": 13,
+    "title": "Forrest Gump",
+    "year": 1994,
+    "director": "Robert Zemeckis",
+    "runtime": 142,
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/66Kn4XWhkuPkJxOJyPEx4U2CUfN.jpg",
+      "https://image.tmdb.org/t/p/w1280/ghgfzbEV7kbpbi1O8eIILKVXEA8.jpg",
+      "https://image.tmdb.org/t/p/w1280/67HggiWaP9ZLv5sPYmyRV37yAJM.jpg"
+    ],
+    "overview": "A man with a low IQ has accomplished great things in his life and been present during significant historic events\u2014in each case, far exceeding what anyone imagined he could do. But despite all he has achieved, his one true love eludes him."
+  },
+  {
+    "id": 671,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "year": 2001,
+    "director": "Chris Columbus",
+    "runtime": 152,
+    "genres": [
+      "Fantasy",
+      "Action"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/qrKcg4CbBm3165QNT3kQWQnqlTM.jpg",
+      "https://image.tmdb.org/t/p/w1280/lvOLivVeX3DVVcwfVkxKf0R22D8.jpg",
+      "https://image.tmdb.org/t/p/w1280/hziiv14OpD73u9gAak4XDDfBKa2.jpg"
+    ],
+    "overview": "Harry Potter has lived under the stairs at his aunt and uncle's house his whole life. But on his 11th birthday, he learns he's a powerful wizard\u2014with a place waiting for him at the Hogwarts School of Witchcraft and Wizardry. As he learns to harness his newfound powers with the help of the school's kindly headmaster, Harry uncovers the truth about his parents' deaths\u2014and about the villain who's to blame."
+  },
+  {
+    "id": 120,
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "director": "Peter Jackson",
+    "runtime": 179,
+    "genres": [
+      "Fantasy",
+      "Action"
+    ],
+    "studios": [
+      "Warner Bros"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/z51Wzj94hvAIsWfknifKTqKJRwp.jpg",
+      "https://image.tmdb.org/t/p/w1280/oiwc338EoBgS4sEI2ixAny4KQKg.jpg",
+      "https://image.tmdb.org/t/p/w1280/zzIdXP769uYxQq6rK9plfeoVdTo.jpg"
+    ],
+    "overview": "Young hobbit Frodo Baggins, after inheriting a mysterious ring from his uncle Bilbo, must leave his home in order to keep it from falling into the hands of its evil creator. Along the way, a fellowship is formed to protect the ringbearer and make sure that the ring arrives at its final destination: Mt. Doom, the only place where it can be destroyed."
+  },
+  {
+    "id": 807,
+    "title": "Se7en",
+    "year": 1995,
+    "director": "David Fincher",
+    "runtime": 127,
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/jwBs4djVIe9Kz3Vu9rsI9aEEKWU.jpg",
+      "https://image.tmdb.org/t/p/w1280/i5H7zusQGsysGQ8i6P361Vnr0n2.jpg",
+      "https://image.tmdb.org/t/p/w1280/iwgl8zlrrfvfWp9k9Paj8lvFEvS.jpg"
+    ],
+    "overview": "Two homicide detectives are on a desperate hunt for a serial killer whose crimes are based on the \"seven deadly sins\" in this dark and haunting film that takes viewers from the tortured remains of one victim to the next. The seasoned Det. Somerset researches each sin in an effort to get inside the killer's mind, while his novice partner, Mills, scoffs at his efforts to unravel the case."
+  },
+  {
+    "id": 210577,
+    "title": "Gone Girl",
+    "year": 2014,
+    "director": "David Fincher",
+    "runtime": 149,
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "studios": [],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/iWak7wT0j6ycCc8lKr4NBz9c7n5.jpg",
+      "https://image.tmdb.org/t/p/w1280/1ufic9NSdolkgNkQSAVjlVp0uqn.jpg",
+      "https://image.tmdb.org/t/p/w1280/x9ezMgOtDPqHatHDvxEG0ILb6Ie.jpg"
+    ],
+    "overview": "With his wife's disappearance having become the focus of an intense media circus, a man sees the spotlight turned on him when it's suspected that he may not be innocent."
+  },
+  {
+    "id": 1726,
+    "title": "Iron Man",
+    "year": 2008,
+    "director": "Jon Favreau",
+    "runtime": 126,
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "studios": [
+      "Marvel"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/A1m5BJznmmsDyj25AnhDyFbBSJJ.jpg",
+      "https://image.tmdb.org/t/p/w1280/cKvDv2LpwVEqbdXWoQl4XgGN6le.jpg",
+      "https://image.tmdb.org/t/p/w1280/cyecB7godJ6kNHGONFjUyVN9OX5.jpg"
+    ],
+    "overview": "After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil."
+  },
+  {
+    "id": 299534,
+    "title": "Avengers: Endgame",
+    "year": 2019,
+    "director": "Joe Russo",
+    "runtime": 181,
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "studios": [
+      "Marvel"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg",
+      "https://image.tmdb.org/t/p/w1280/9wXPKruA6bWYk2co5ix6fH59Qr8.jpg",
+      "https://image.tmdb.org/t/p/w1280/orjiB3oUIsyz60hoEqkiGpy5CeO.jpg"
+    ],
+    "overview": "After the devastating events of Avengers: Infinity War, the universe is in ruins due to the efforts of the Mad Titan, Thanos. With the help of remaining allies, the Avengers must assemble once more in order to undo Thanos' actions and restore order to the universe once and for all, no matter what consequences may be in store."
+  },
+  {
+    "id": 118340,
+    "title": "Guardians of the Galaxy",
+    "year": 2014,
+    "director": "James Gunn",
+    "runtime": 121,
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "studios": [
+      "Marvel"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/uLtVbjvS1O7gXL8lUOwsFOH4man.jpg",
+      "https://image.tmdb.org/t/p/w1280/vmBSlRZYKfNdaDZ7wGkrSNbmdMI.jpg",
+      "https://image.tmdb.org/t/p/w1280/ko4N6wWp0UYlMmsVyfIfLyRAZtP.jpg"
+    ],
+    "overview": "Light years from Earth, 26 years after being abducted, Peter Quill finds himself the prime target of a manhunt after discovering an orb wanted by Ronan the Accuser."
+  },
+  {
+    "id": 284054,
+    "title": "Black Panther",
+    "year": 2018,
+    "director": "Ryan Coogler",
+    "runtime": 135,
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "studios": [
+      "Marvel"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/b6ZJZHUdMEFECvGiDpJjlfUWela.jpg",
+      "https://image.tmdb.org/t/p/w1280/19Ed4XgjahPm4U8JT7SnntERIlt.jpg",
+      "https://image.tmdb.org/t/p/w1280/6ELJEzQJ3Y45HczvreC3dg0GV5R.jpg"
+    ],
+    "overview": "King T'Challa returns home to the reclusive, technologically advanced African nation of Wakanda to serve as his country's new leader. However, T'Challa soon finds that he is challenged for the throne by factions within his own country as well as without. Using powers reserved to Wakandan kings, T'Challa assumes the Black Panther mantle to join with ex-girlfriend Nakia, the queen-mother, his princess-kid sister, members of the Dora Milaje (the Wakandan 'special forces') and an American secret agent, to prevent Wakanda from being dragged into a world war."
+  },
+  {
+    "id": 545611,
+    "title": "Everything Everywhere All at Once",
+    "year": 2022,
+    "director": "Daniel Scheinert",
+    "runtime": 140,
+    "genres": [
+      "Sci-Fi",
+      "Comedy"
+    ],
+    "studios": [
+      "A24"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/fIwiFha3WPu5nHkBeMQ4GzEk0Hv.jpg",
+      "https://image.tmdb.org/t/p/w1280/ss0Os3uWJfQAENILHZUdX8Tt1OC.jpg",
+      "https://image.tmdb.org/t/p/w1280/tt79dbOPd9Z9ykEOpvckttgYXwH.jpg"
+    ],
+    "overview": "An aging Chinese immigrant is swept up in an insane adventure, where she alone can save what's important to her by connecting with the lives she could have led in other universes."
+  },
+  {
+    "id": 376867,
+    "title": "Moonlight",
+    "year": 2016,
+    "director": "Barry Jenkins",
+    "runtime": 112,
+    "genres": [
+      "Drama"
+    ],
+    "studios": [
+      "A24"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/jm1oD3eB08LImSwL1LrzF9AJQ5b.jpg",
+      "https://image.tmdb.org/t/p/w1280/A9KPbYTQvWsp51Lgz85ukVkFrKf.jpg",
+      "https://image.tmdb.org/t/p/w1280/humGWpoFMzYNHnX70iINsM6JUvw.jpg"
+    ],
+    "overview": "The tender, heartbreaking story of a young man\u2019s struggle to find himself, told across three defining chapters in his life as he experiences the ecstasy, pain, and beauty of falling in love, while grappling with his own sexuality."
+  },
+  {
+    "id": 8587,
+    "title": "The Lion King",
+    "year": 1994,
+    "director": "Roger Allers",
+    "runtime": 89,
+    "genres": [
+      "Animation",
+      "Drama"
+    ],
+    "studios": [
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/wXsQvli6tWqja51pYxXNG1LFIGV.jpg",
+      "https://image.tmdb.org/t/p/w1280/6GF9uJs7AnbcJvyfoZyjZv063Oo.jpg",
+      "https://image.tmdb.org/t/p/w1280/q00H8EqULYSK74lgevMkhmGGLHn.jpg"
+    ],
+    "overview": "Young lion prince Simba, eager to one day become king of the Pride Lands, grows up under the watchful eye of his father Mufasa; all the while his villainous uncle Scar conspires to take the throne for himself. Amid betrayal and tragedy, Simba must confront his past and find his rightful place in the Circle of Life."
+  },
+  {
+    "id": 109445,
+    "title": "Frozen",
+    "year": 2013,
+    "director": "Jennifer Lee",
+    "runtime": 102,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/cBeP4gkMmlPuCCZdTgCOPi1rUHZ.jpg",
+      "https://image.tmdb.org/t/p/w1280/rj58WQ9ImI0mYDptXdM7euX1Wjt.jpg",
+      "https://image.tmdb.org/t/p/w1280/u2bZhH3nTf0So0UIC1QxAqBvC07.jpg"
+    ],
+    "overview": "Young princess Anna of Arendelle dreams about finding true love at her sister Elsa\u2019s coronation. Fate takes her on a dangerous journey in an attempt to end the eternal winter that has fallen over the kingdom. She's accompanied by ice delivery man Kristoff, his reindeer Sven, and snowman Olaf. On an adventure where she will find out what friendship, courage, family, and true love really means."
+  },
+  {
+    "id": 277834,
+    "title": "Moana",
+    "year": 2016,
+    "director": "Ron Clements",
+    "runtime": 107,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "Disney"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/8jjYA9Rz6aJhqXxUzTeX8M2VjD9.jpg",
+      "https://image.tmdb.org/t/p/w1280/qLVNZFHYUR6Li64He67SWl6BHQe.jpg",
+      "https://image.tmdb.org/t/p/w1280/iYLKMV7PIBtFmtygRrhSiyzcVsF.jpg"
+    ],
+    "overview": "In Ancient Polynesia, when a terrible curse incurred by Maui reaches an impetuous Chieftain's daughter's island, she answers the Ocean's call to seek out the demigod to set things right."
+  },
+  {
+    "id": 808,
+    "title": "Shrek",
+    "year": 2001,
+    "director": "Andrew Adamson",
+    "runtime": 90,
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "studios": [
+      "DreamWorks"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/2Biv1mSzaaxWOqvcnDZn4GcYEAb.jpg",
+      "https://image.tmdb.org/t/p/w1280/sRvXNDItGlWCqtO3j6wks52FmbD.jpg",
+      "https://image.tmdb.org/t/p/w1280/bNTHSd3UqqLzIVwbDOGPnx3ScfF.jpg"
+    ],
+    "overview": "It ain't easy bein' green -- especially if you're a likable (albeit smelly) ogre named Shrek. On a mission to retrieve a gorgeous princess from the clutches of a fire-breathing dragon, Shrek teams up with an unlikely compatriot -- a wisecracking donkey."
+  },
+  {
+    "id": 10191,
+    "title": "How to Train Your Dragon",
+    "year": 2010,
+    "director": "Chris Sanders",
+    "runtime": 98,
+    "genres": [
+      "Animation",
+      "Fantasy"
+    ],
+    "studios": [
+      "DreamWorks"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/59vDC1BuEQvti24OMr0ZvtAK6R1.jpg",
+      "https://image.tmdb.org/t/p/w1280/kxklJL1v8MYEU5xdU6W5VvmBwVz.jpg",
+      "https://image.tmdb.org/t/p/w1280/aH9KWmXFMamXkHMgLjnQmSYjScL.jpg"
+    ],
+    "overview": "As the son of a Viking leader on the cusp of manhood, shy Hiccup Horrendous Haddock III faces a rite of passage: he must kill a dragon to prove his warrior mettle. But after downing a feared dragon, he realizes that he no longer wants to destroy it, and instead befriends the beast \u2013 which he names Toothless \u2013 much to the chagrin of his warrior father."
+  },
+  {
+    "id": 9502,
+    "title": "Kung Fu Panda",
+    "year": 2008,
+    "director": "Mark Osborne",
+    "runtime": 90,
+    "genres": [
+      "Animation",
+      "Comedy"
+    ],
+    "studios": [
+      "DreamWorks"
+    ],
+    "frames": [
+      "https://image.tmdb.org/t/p/w1280/qdthf9WrRDSaIkGVQGhhJ9pz1hn.jpg",
+      "https://image.tmdb.org/t/p/w1280/d1RHScaZc7I8j0lDke1c4AxI435.jpg",
+      "https://image.tmdb.org/t/p/w1280/uOoxc6Mgsw1WtoEXPzQypbNkTt2.jpg"
+    ],
+    "overview": "Chosen by prophecy but doubted by all, Po is an unlikely choice for the mystical title of the Dragon Warrior\u2014a clumsy panda thrust into the world of kung fu as a deadly enemy threatens the Valley of Peace. Under reluctant guidance by Master Shifu and the Furious Five, Po must embrace who he is to unlock the power that no scroll can teach."
+  }
+]
