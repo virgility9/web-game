@@ -12,8 +12,7 @@ appears. Guess the movie.
    Early / Middle / Late. The frame from that moment appears. Each round has
    2 or 3 frames to find - early, middle and late in the film.
 3. Guess the movie. Casual mode gives 4 choices; Cinephile mode makes you
-   type the title (typos and the US/UK Harry Potter title both count) - as
-   you type, the closest titles are suggested, so a typo still finds the film.
+   type the title (typos and the US/UK Harry Potter title both count).
 4. Hints (year, director, runtime) cost points. Casual mode gives you one
    pick - a wrong pick ends the round. Cinephile mode gives you 3 guesses.
    60 seconds per round.
