@@ -23,19 +23,24 @@ your device.
 
 ## The films
 
-937 movies, 2 or 3 verified stills each (2,150 frames), with title, year,
+2,588 movies, 2 or 3 verified stills each (7,521 frames), with title, year,
 director and runtime checked against TMDB on 30 Nov 2026. Frames are TMDB
 backdrops served from `image.tmdb.org` - no API key is needed at runtime,
 and none is shipped in the site. Every kept frame is a genuine still from
-the film - no posters, key art, or promo shots: all 8,283 candidate
-backdrops were CLIP-screened (still vs poster/art, threshold 0.80,
-validated on hand-labeled samples; Animation films got a second pass with
+the film - no posters, key art, or promo shots: all candidate backdrops
+were CLIP-screened (still vs poster/art, threshold 0.80, validated on
+hand-labeled samples; Animation films got a second pass with
 animation-specific prompts), plus a hand-checked blocklist
-(`frame_blocklist.json`). 1,824 films were dropped for having fewer than 2
-verified stills rather than showing artwork. The Electric State is gone
-entirely (TMDB had no two provable stills for it); The Ninth Gate survives
-with 2. Screening pipeline and scores live in `~/workspace/.framefix`
-(repo run in `.framefix/repo/`).
+(`frame_blocklist.json`). The first screen left 937 films; a rescue pass
+then fetched deeper TMDB backdrops (up to 12 per film) for the dropped
+films and the two-frame films and screened them the same way, bringing
+1,651 films back and topping 622 up to 3 frames. 204 films are still
+dropped for having fewer than 2 verified stills rather than showing
+artwork, and their TMDB backdrop pools are exhausted. Avatar and The
+Electric State are still gone entirely (each has only 1 provable still
+in its 12-backdrop pool); The Ninth Gate survives with 3. Screening
+pipeline and scores live in `~/workspace/.framefix` (repo run in
+`.framefix/repo/`).
 
 ## Deploy
 
