@@ -1,6 +1,6 @@
 # CineFrame - Guess the Movie from One Frame
 
-Pick a genre or a studio. Type a timestamp. A frame from that exact moment
+Pick a genre or a studio. Type a timestamp. A frame from near that moment
 appears. Guess the movie.
 
 ## Play
@@ -9,8 +9,8 @@ appears. Guess the movie.
    Thriller) or a **studio** (Pixar, Studio Ghibli, Marvel, Disney, DreamWorks,
    A24, Warner Bros).
 2. Type a timestamp like `00:42:17` (or `42:17`, or `1hr 30min`), drag the slider, or jump to
-   Early / Middle / Late. The frame from that moment appears. Each round has
-   2 or 3 frames to find - early, middle and late in the film.
+   Early / Middle / Late. The game deals a film with a still near that moment
+   and shows the closest of its 2 or 3 frames.
 3. Guess the movie. Casual mode gives 4 choices; Cinephile mode makes you
    type the title (typos and the US/UK Harry Potter title both count).
 4. Hints (year, director, runtime) cost points. Casual mode gives you one

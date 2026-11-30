@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>CineFrame - Guess the Movie from One Frame</title>
-<meta name="description" content="Pick a genre or a studio, type a timestamp, a frame from that moment appears. Guess the movie.">
+<meta name="description" content="Pick a genre or a studio, type a timestamp, a frame from near that moment appears. Guess the movie.">
 <style>
   :root{
     --bg:#0e0f11; --surface:#17181c; --surface2:#1e1f24; --border:#2a2b31;
@@ -241,7 +241,7 @@
   <!-- ============ HOME ============ -->
   <section id="screen-home">
     <h1>Guess the movie.<br>One frame at a time.</h1>
-    <p class="lede">Pick a genre or a studio. Type a timestamp. A frame from that exact moment appears. Name the film.</p>
+    <p class="lede">Pick a genre or a studio. Type a timestamp. A frame from near that moment appears. Name the film.</p>
 
     <div class="mode-row" role="group" aria-label="Choose by genre or studio">
       <button type="button" class="mode-btn active" id="modeGenre">Genre</button>
@@ -277,7 +277,7 @@
       <h2>How to play</h2>
       <ol>
         <li><b>Pick a genre or a studio.</b> <span>The mystery film comes from that shelf only.</span></li>
-        <li><b>Type a timestamp</b> <span>like 00:42:17 - “1hr 30min” works too - or drag the slider, or jump to Early / Middle / Late. The frame from that moment appears. Each round has 2 or 3 frames to find.</span></li>
+        <li><b>Type a timestamp</b> <span>like 00:42:17 - “1hr 30min” works too - or drag the slider, or jump to Early / Middle / Late. The game deals a film with a still near that moment and shows the closest of its 2 or 3 frames.</span></li>
         <li><b>Guess the movie</b> <span>from the choices - one pick only, a wrong pick ends the round - or type the title in Cinephile mode, where you get 3 guesses. 60 seconds per round.</span></li>
         <li><b>Use hints if you&rsquo;re stuck.</b> <span>Year, director and runtime each cost points.</span></li>
       </ol>
@@ -315,7 +315,7 @@
           <rect x="16.5" y="15.5" width="4" height="3" rx="1" fill="#a2a3a8"/>
         </svg>
         <div class="big">No frame yet</div>
-        <div>Type a timestamp below to reveal a frame from this film.</div>
+        <div>Type a timestamp below - the game deals a film with a frame near that moment.</div>
       </div>
       <div class="frame-badge" id="frameBadge" hidden>FRAME @ <span id="badgeTs"></span></div>
       <div class="frame-count" id="frameCount" hidden></div>
@@ -487,7 +487,7 @@ const state = {
   revealed:[false,false,false], hints:new Set(), wrongGuesses:0,
   score:0, streak:0, bestStreak:0, correctCount:0,
   roundOver:false, timeLeft:ROUND_SECONDS, timerId:null,
-  results:[], lastTs:null,
+  results:[], lastTs:null, played:new Set(),
 };
 function poolFor(mode, category){
   const key = mode==="genre" ? "genres" : "studios";
@@ -573,7 +573,7 @@ function startGame(){
   while(order.length < state.rounds){ order = order.concat(shuffle(pool)); }
   state.order = order.slice(0, state.rounds);
   state.roundIndex = 0; state.score = 0; state.streak = 0; state.bestStreak = 0;
-  state.correctCount = 0; state.results = [];
+  state.correctCount = 0; state.results = []; state.played = new Set();
   show("screen-game");
   renderRound();
 }
@@ -611,7 +611,7 @@ function renderRound(){
   $$(".quick-row [data-third]").forEach(b => b.disabled = false);
   $("#tsError").hidden = true;
   $("#hintArea").innerHTML = "";
-  ["hintYear","hintDirector","hintRuntime"].forEach(id => { document.getElementById(id).disabled = false; });
+  ["hintYear","hintDirector","hintRuntime"].forEach(id => { document.getElementById(id).disabled = true; });
   $("#answerPanel").hidden = true;
   $("#answerPanel").innerHTML = "";
   $("#skipBtn").disabled = false;
@@ -631,19 +631,60 @@ function updatePeeksLeft(){
   const left = state.current.frames.length - state.revealed.filter(Boolean).length;
   $("#peeksLeft").textContent = left + (left===1 ? " frame left" : " frames left") + " this round";
 }
+/* ---------- timestamp fix: the moment deals the film ---------- */
+// Each film's stills sit at fixed points of its runtime: (i+0.5)/n, so
+// 3-frame films pin at 0.17 / 0.50 / 0.83 and 2-frame films at 0.25 / 0.75.
+// Typing a moment picks a film with a still near that point, instead of
+// showing whichever stills the pre-dealt film happens to hold.
+function slotFor(i, n){ return (i+0.5)/n; }
+function nearestFrame(movie, tsSeconds){
+  const total = (movie.runtime||120)*60;
+  const f = tsSeconds/total;
+  let best = 0, bestD = Infinity;
+  movie.frames.forEach((_, i) => {
+    const d = Math.abs(slotFor(i, movie.frames.length) - f);
+    if(d < bestD){ bestD = d; best = i; }
+  });
+  return {index: best, distance: bestD};
+}
+const MOMENT_TIERS = [0.08, 0.17, 0.26, 0.36];
+function pickFilmForMoment(tsSeconds, preferred){
+  let pool = poolFor(state.mode, state.category).filter(m => !state.played.has(m.title));
+  if(!pool.length) pool = poolFor(state.mode, state.category);
+  const scored = pool.map(m => ({movie: m, near: nearestFrame(m, tsSeconds)}));
+  for(const tier of MOMENT_TIERS){
+    const fits = scored.filter(s => s.near.distance <= tier);
+    if(!fits.length) continue;
+    const pref = fits.find(s => s.movie === preferred);
+    if(pref) return pref;
+    return fits[Math.floor(Math.random()*fits.length)];
+  }
+  scored.sort((a,b) => a.near.distance - b.near.distance);
+  return scored[0];
+}
 function frameIndexFor(tsSeconds){
-  const total = (state.current.runtime||120)*60;
-  return Math.min(state.current.frames.length - 1, Math.floor((tsSeconds/total)*3));
+  return nearestFrame(state.current, tsSeconds).index;
 }
 function revealFrame(tsSeconds){
   const err = $("#tsError");
-  const total = (state.current.runtime||120)*60;
   if(tsSeconds==null || isNaN(tsSeconds)){ err.textContent = "Type a timestamp like 00:42:17, 42:17, or 1hr 30min."; err.hidden=false; return; }
-  if(tsSeconds<0 || tsSeconds>=total){
-    err.textContent = "That timestamp is past the end of this film. Try an earlier moment.";
+  const poolMax = Math.max(...poolFor(state.mode, state.category).map(m => (m.runtime||120)*60));
+  if(tsSeconds<0 || tsSeconds>=poolMax){
+    err.textContent = "That timestamp is past the end of every film in this category. Try an earlier moment.";
     err.hidden=false; return;
   }
   err.hidden = true;
+  if(state.lastTs == null){
+    const pick = pickFilmForMoment(tsSeconds, state.current);
+    if(pick.movie !== state.current){
+      state.current = pick.movie;
+      state.revealed = state.current.frames.map(() => false);
+      if(state.difficulty==="casual") renderGuessArea();
+    }
+    state.played.add(state.current.title);
+    ["hintYear","hintDirector","hintRuntime"].forEach(id => { document.getElementById(id).disabled = false; });
+  }
+  const total = (state.current.runtime||120)*60;
   const idx = frameIndexFor(tsSeconds);
   const isNew = !state.revealed[idx];
   state.revealed[idx] = true;
