@@ -280,6 +280,7 @@
         <li><b>Type a timestamp</b> <span>like 00:42:17 - “1hr 30min” works too - or drag the slider, or jump to Early / Middle / Late. The game deals a film with a still near that moment and shows the closest of its 2 or 3 frames.</span></li>
         <li><b>Guess the movie</b> <span>from the choices - one pick only, a wrong pick ends the round - or type the title in Cinephile mode, where you get 3 guesses. 60 seconds per round.</span></li>
         <li><b>Use hints if you&rsquo;re stuck.</b> <span>Year, director and runtime each cost points.</span></li>
+        <li><b>Frame won&rsquo;t load?</b> <span>The game swaps in another still from the same film. Films you have already played stay out until you have seen the whole library.</span></li>
       </ol>
       <table class="score-table">
         <tr><td>Correct guess</td><td>up to 1,000 pts</td></tr>
@@ -487,7 +488,7 @@ const state = {
   revealed:[false,false,false], hints:new Set(), wrongGuesses:0,
   score:0, streak:0, bestStreak:0, correctCount:0,
   roundOver:false, timeLeft:ROUND_SECONDS, timerId:null,
-  results:[], lastTs:null, played:new Set(),
+  results:[], lastTs:null, played:new Set(), failedFrames:new Set(), showingIdx:null,
 };
 function poolFor(mode, category){
   const key = mode==="genre" ? "genres" : "studios";
@@ -495,6 +496,13 @@ function poolFor(mode, category){
 }
 function bestScore(){ return parseInt(localStorage.getItem("cineframe_best")||"0",10)||0; }
 function refreshBestBadge(){ $("#bestBadge").textContent = "Best: " + bestScore().toLocaleString(); }
+const PLAYED_KEY = "cineframe_played_v1";
+function loadPlayedHistory(){
+  try{ return JSON.parse(localStorage.getItem(PLAYED_KEY)||"[]"); }catch(e){ return []; }
+}
+function savePlayedHistory(list){
+  try{ localStorage.setItem(PLAYED_KEY, JSON.stringify(list)); }catch(e){}
+}
 
 /* ---------- screens ---------- */
 function show(id){
@@ -591,6 +599,7 @@ function renderRound(){
   state.roundOver = false;
   state.timeLeft = ROUND_SECONDS;
   state.lastTs = null;
+  state.failedFrames = new Set(); state.showingIdx = null;
 
   $("#hudRound").textContent = (state.roundIndex+1) + "/" + state.rounds;
   $("#hudScore").textContent = state.score.toLocaleString();
@@ -637,19 +646,30 @@ function updatePeeksLeft(){
 // Typing a moment picks a film with a still near that point, instead of
 // showing whichever stills the pre-dealt film happens to hold.
 function slotFor(i, n){ return (i+0.5)/n; }
-function nearestFrame(movie, tsSeconds){
+function nearestAvailableFrame(movie, tsSeconds, failed){
   const total = (movie.runtime||120)*60;
   const f = tsSeconds/total;
-  let best = 0, bestD = Infinity;
+  let best = -1, bestD = Infinity;
   movie.frames.forEach((_, i) => {
+    if(failed && failed.has(i)) return;
     const d = Math.abs(slotFor(i, movie.frames.length) - f);
     if(d < bestD){ bestD = d; best = i; }
   });
-  return {index: best, distance: bestD};
+  return best;
+}
+function nearestFrame(movie, tsSeconds){
+  const index = nearestAvailableFrame(movie, tsSeconds, null);
+  const total = (movie.runtime||120)*60;
+  return {index, distance: Math.abs(slotFor(index, movie.frames.length) - tsSeconds/total)};
 }
 const MOMENT_TIERS = [0.08, 0.17, 0.26, 0.36];
 function pickFilmForMoment(tsSeconds, preferred){
-  let pool = poolFor(state.mode, state.category).filter(m => !state.played.has(m.title));
+  const history = loadPlayedHistory();
+  let pool = poolFor(state.mode, state.category).filter(m => !state.played.has(m.title) && !history.includes(m.title));
+  if(!pool.length){
+    savePlayedHistory([]);
+    pool = poolFor(state.mode, state.category).filter(m => !state.played.has(m.title));
+  }
   if(!pool.length) pool = poolFor(state.mode, state.category);
   const scored = pool.map(m => ({movie: m, near: nearestFrame(m, tsSeconds)}));
   for(const tier of MOMENT_TIERS){
@@ -679,16 +699,32 @@ function revealFrame(tsSeconds){
     if(pick.movie !== state.current){
       state.current = pick.movie;
       state.revealed = state.current.frames.map(() => false);
+      state.failedFrames = new Set();
       if(state.difficulty==="casual") renderGuessArea();
     }
     state.played.add(state.current.title);
+    const history = loadPlayedHistory();
+    if(!history.includes(state.current.title)){ history.push(state.current.title); savePlayedHistory(history); }
     ["hintYear","hintDirector","hintRuntime"].forEach(id => { document.getElementById(id).disabled = false; });
   }
+  let idx = frameIndexFor(tsSeconds);
+  if(state.failedFrames.has(idx)){
+    idx = nearestAvailableFrame(state.current, tsSeconds, state.failedFrames);
+    if(idx === -1){
+      const err2 = $("#tsError");
+      err2.textContent = "This film's frames won't load. Type another moment to try a different film, or skip this round.";
+      err2.hidden = false;
+      return;
+    }
+  }
+  displayFrame(idx, tsSeconds);
+}
+function displayFrame(idx, tsSeconds){
   const total = (state.current.runtime||120)*60;
-  const idx = frameIndexFor(tsSeconds);
   const isNew = !state.revealed[idx];
   state.revealed[idx] = true;
   state.lastTs = tsSeconds;
+  state.showingIdx = idx;
 
   const img = $("#frameImg");
   img.src = state.current.frames[idx];
@@ -721,6 +757,31 @@ function revealFrame(tsSeconds){
     $$(".quick-row [data-third]").forEach(b => b.disabled = true);
   }
 }
+/* A frame that fails to load is never shown as an error: swap in another
+   still from the same film instead, and never retry one that already failed. */
+$("#frameImg").addEventListener("error", () => {
+  const idx = state.showingIdx;
+  if(idx == null || !state.current || state.roundOver) return;
+  if(state.failedFrames.has(idx)) return;
+  state.failedFrames.add(idx);
+  state.revealed[idx] = false;
+  updatePointsLine();
+  updatePeeksLeft();
+  const unrevealed = [], shown = [];
+  state.current.frames.forEach((_, i) => {
+    if(i===idx || state.failedFrames.has(i)) return;
+    (state.revealed[i] ? shown : unrevealed).push(i);
+  });
+  const pool = unrevealed.length ? unrevealed : shown;
+  if(!pool.length){
+    $("#frameImg").hidden = true;
+    const err = $("#tsError");
+    err.textContent = "This film's frames won't load. Type another moment to try a different film, or skip this round.";
+    err.hidden = false;
+    return;
+  }
+  displayFrame(pool[Math.floor(Math.random()*pool.length)], state.lastTs);
+});
 $("#peekBtn").addEventListener("click", () => revealFrame(parseTimestamp($("#tsInput").value)));
 $("#tsInput").addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); revealFrame(parseTimestamp(e.target.value)); } });
 $("#scrub").addEventListener("input", e => {
