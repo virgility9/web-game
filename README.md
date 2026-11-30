@@ -14,7 +14,8 @@ appears. Guess the movie.
 3. Guess the movie. Casual mode gives 4 choices; Cinephile mode makes you
    type the title (typos and the US/UK Harry Potter title both count) — as
    you type, the closest titles are suggested, so a typo still finds the film.
-4. Hints (year, director, runtime) cost points. You get 3 guesses and
+4. Hints (year, director, runtime) cost points. Casual mode gives you one
+   pick — a wrong pick ends the round. Cinephile mode gives you 3 guesses.
    60 seconds per round.
 
 Scoring: correct guess up to 1,000 pts + up to 200 speed bonus. Each extra

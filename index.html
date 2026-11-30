@@ -286,7 +286,7 @@
       <ol>
         <li><b>Pick a genre or a studio.</b> <span>The mystery film comes from that shelf only.</span></li>
         <li><b>Type a timestamp</b> <span>like 00:42:17 — “1hr 30min” works too — or drag the slider, or jump to Early / Middle / Late. The frame from that moment appears. Each round has 3 frames to find.</span></li>
-        <li><b>Guess the movie</b> <span>from the choices, or type the title in Cinephile mode. You get 3 guesses and 60 seconds per round.</span></li>
+        <li><b>Guess the movie</b> <span>from the choices — one pick only, a wrong pick ends the round — or type the title in Cinephile mode, where you get 3 guesses. 60 seconds per round.</span></li>
         <li><b>Use hints if you&rsquo;re stuck.</b> <span>Year, director and runtime each cost points.</span></li>
       </ol>
       <table class="score-table">
@@ -812,10 +812,6 @@ function renderGuessArea(){
       box.appendChild(b);
     });
     area.appendChild(box);
-    const att = document.createElement("p");
-    att.className = "attempts"; att.id = "attemptsLine";
-    att.textContent = MAX_GUESSES + " guesses left this round.";
-    area.appendChild(att);
   } else {
     const row = document.createElement("div");
     row.className = "type-row";
@@ -873,15 +869,19 @@ function handleGuess(text, buttonEl){
     void area.offsetWidth;
     area.classList.add("shake");
     if(buttonEl){ buttonEl.disabled = true; buttonEl.classList.add("wrong"); }
-    const att = $("#attemptsLine");
-    if(att) att.textContent = (MAX_GUESSES - state.wrongGuesses) + (MAX_GUESSES - state.wrongGuesses===1 ? " guess left" : " guesses left") + " this round.";
     updatePointsLine();
-    if(state.wrongGuesses >= MAX_GUESSES){
-      endRound(false, "guesses");
+    if(state.difficulty==="casual"){
+      endRound(false, "wrong");
     } else {
-      const err = $("#tsError");
-      err.textContent = "Not that one — try again.";
-      err.hidden = false;
+      const att = $("#attemptsLine");
+      if(att) att.textContent = (MAX_GUESSES - state.wrongGuesses) + (MAX_GUESSES - state.wrongGuesses===1 ? " guess left" : " guesses left") + " this round.";
+      if(state.wrongGuesses >= MAX_GUESSES){
+        endRound(false, "guesses");
+      } else {
+        const err = $("#tsError");
+        err.textContent = "Not that one — try again.";
+        err.hidden = false;
+      }
     }
   }
 }
@@ -947,7 +947,7 @@ function endRound(correct, reason){
   pts.className = "pts";
   pts.textContent = correct
     ? "+" + points.toLocaleString() + " pts"
-    : (reason==="time" ? "Time ran out — 0 pts" : reason==="guesses" ? "Out of guesses — 0 pts" : "Skipped — 0 pts");
+    : (reason==="time" ? "Time ran out — 0 pts" : reason==="guesses" ? "Out of guesses — 0 pts" : reason==="wrong" ? "Wrong pick — 0 pts" : "Skipped — 0 pts");
   const next = document.createElement("button");
   next.type = "button"; next.className = "btn primary";
   next.textContent = state.roundIndex+1 < state.rounds ? "Next round" : "See my results";
