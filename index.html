@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>CineFrame — Guess the Movie from One Frame</title>
+<title>CineFrame - Guess the Movie from One Frame</title>
 <meta name="description" content="Pick a genre or a studio, type a timestamp, a frame from that moment appears. Guess the movie.">
 <style>
   :root{
@@ -199,7 +199,7 @@
   .result-actions{display:flex; flex-wrap:wrap; gap:10px}
   .copy-note{color:var(--muted); font-size:14px; margin-top:10px; min-height:20px}
 
-  /* Animations — subtle, same design */
+  /* Animations - subtle, same design */
   @keyframes frame-in{from{opacity:0; transform:scale(.985)} to{opacity:1; transform:scale(1)}}
   @keyframes fade-up{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
   @keyframes shake{0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)}}
@@ -285,8 +285,8 @@
       <h2>How to play</h2>
       <ol>
         <li><b>Pick a genre or a studio.</b> <span>The mystery film comes from that shelf only.</span></li>
-        <li><b>Type a timestamp</b> <span>like 00:42:17 — “1hr 30min” works too — or drag the slider, or jump to Early / Middle / Late. The frame from that moment appears. Each round has 2 or 3 frames to find.</span></li>
-        <li><b>Guess the movie</b> <span>from the choices — one pick only, a wrong pick ends the round — or type the title in Cinephile mode, where you get 3 guesses. 60 seconds per round.</span></li>
+        <li><b>Type a timestamp</b> <span>like 00:42:17 - “1hr 30min” works too - or drag the slider, or jump to Early / Middle / Late. The frame from that moment appears. Each round has 2 or 3 frames to find.</span></li>
+        <li><b>Guess the movie</b> <span>from the choices - one pick only, a wrong pick ends the round - or type the title in Cinephile mode, where you get 3 guesses. 60 seconds per round.</span></li>
         <li><b>Use hints if you&rsquo;re stuck.</b> <span>Year, director and runtime each cost points.</span></li>
       </ol>
       <table class="score-table">
@@ -385,7 +385,7 @@
 
   <footer>
     Frames are film stills from TMDB (image.tmdb.org). Titles, years, directors and runtimes were verified against TMDB on 30 Nov 2026.
-    No account, no API key — the game runs entirely in your browser and your best score stays on this device.
+    No account, no API key - the game runs entirely in your browser and your best score stays on this device.
   </footer>
 </main>
 
@@ -411,7 +411,7 @@ function fmtClock(totalSeconds){
   return h>0 ? p(h)+":"+p(m)+":"+p(s) : p(m)+":"+p(s);
 }
 function fmtRuntime(mins){
-  if(!mins) return "—";
+  if(!mins) return "-";
   const h = Math.floor(mins/60), m = mins%60;
   return h>0 ? h+"h "+String(m).padStart(2,"0")+"m" : m+"m";
 }
@@ -600,7 +600,7 @@ function updateStart(){
   const line = $("#pickedLine");
   if(state.category){
     btn.disabled = false;
-    btn.textContent = "Start — " + state.category;
+    btn.textContent = "Start - " + state.category;
     const n = poolFor(state.mode, state.category).length;
     line.innerHTML = "";
     line.append(document.createTextNode("Playing "));
@@ -855,7 +855,7 @@ function handleGuess(text, buttonEl){
   if(state.roundOver) return;
   if(!state.revealed.some(Boolean)){
     const err = $("#tsError");
-    err.textContent = "Reveal a frame first — type a timestamp above.";
+    err.textContent = "Reveal a frame first - type a timestamp above.";
     err.hidden = false;
     return;
   }
@@ -879,7 +879,7 @@ function handleGuess(text, buttonEl){
         endRound(false, "guesses");
       } else {
         const err = $("#tsError");
-        err.textContent = "Not that one — try again.";
+        err.textContent = "Not that one - try again.";
         err.hidden = false;
       }
     }
@@ -940,14 +940,14 @@ function endRound(correct, reason){
   panel.className = "answer " + (correct ? "correct" : "missed");
   panel.innerHTML = "";
   const h = document.createElement("h3");
-  h.textContent = correct ? "Correct — " + state.current.title : "That was " + state.current.title;
+  h.textContent = correct ? "Correct - " + state.current.title : "That was " + state.current.title;
   const meta = document.createElement("p");
   meta.textContent = state.current.year + " · Directed by " + state.current.director + " · " + fmtRuntime(state.current.runtime) + " · " + state.current.genres.join(", ");
   const pts = document.createElement("p");
   pts.className = "pts";
   pts.textContent = correct
     ? "+" + points.toLocaleString() + " pts"
-    : (reason==="time" ? "Time ran out — 0 pts" : reason==="guesses" ? "Out of guesses — 0 pts" : reason==="wrong" ? "Wrong pick — 0 pts" : "Skipped — 0 pts");
+    : (reason==="time" ? "Time ran out - 0 pts" : reason==="guesses" ? "Out of guesses - 0 pts" : reason==="wrong" ? "Wrong pick - 0 pts" : "Skipped - 0 pts");
   const next = document.createElement("button");
   next.type = "button"; next.className = "btn primary";
   next.textContent = state.roundIndex+1 < state.rounds ? "Next round" : "See my results";
@@ -1010,9 +1010,9 @@ function showResults(){
 $("#againBtn").addEventListener("click", startGame);
 $("#changeBtn").addEventListener("click", () => { show("screen-home"); renderCategories(); updateStart(); });
 $("#copyBtn").addEventListener("click", async () => {
-  const text = "CineFrame — I scored " + state.score.toLocaleString() + " guessing " + state.correctCount + "/" + state.rounds +
+  const text = "CineFrame - I scored " + state.score.toLocaleString() + " guessing " + state.correctCount + "/" + state.rounds +
     " movies from a single frame (" + state.category + ", " + (state.difficulty==="casual"?"Casual":"Cinephile") + "). Can you beat it?";
-  try { await navigator.clipboard.writeText(text); $("#copyNote").textContent = "Copied — paste it anywhere to challenge someone."; }
+  try { await navigator.clipboard.writeText(text); $("#copyNote").textContent = "Copied - paste it anywhere to challenge someone."; }
   catch(e){ $("#copyNote").textContent = text; }
 });
 
