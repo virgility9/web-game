@@ -179,6 +179,54 @@
   .answer .btn{margin-top:10px}
   .game-foot{display:flex; gap:10px; margin-top:20px}
 
+  /* ---- No-scroll game screen (phones + short windows) ----
+     The quiz screen is a viewport-high flex column. The frame stage is the
+     only part that grows or shrinks, so the answer controls always stay on
+     screen and the page never scrolls mid-round. */
+  @media (max-width:700px), (max-height:520px){
+    body:has(#screen-game:not([hidden])){
+      height:100vh; height:100dvh;
+      display:flex; flex-direction:column; overflow:hidden;
+    }
+    body:has(#screen-game:not([hidden])) .topbar{flex:0 0 auto; padding-top:10px}
+    body:has(#screen-game:not([hidden])) .wrap{
+      flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
+      padding-bottom:12px;
+    }
+    body:has(#screen-game:not([hidden])) #screen-game{
+      flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow:hidden;
+    }
+    #screen-game .hud{margin:8px 0 6px}
+    #screen-game .hud-cat{display:none}
+    #screen-game .timer{margin-bottom:8px}
+    #screen-game .stage{
+      flex:1 1 auto; min-height:110px;
+      max-height:calc((100vw - 32px) * 9 / 16 * 1.2);
+    }
+    #screen-game .timeline{margin:8px 0 2px}
+    #screen-game .tl-labels{margin-top:4px}
+    #screen-game .peek-row{margin-top:10px}
+    #screen-game .scrub{margin:10px 0 2px}
+    #screen-game .quick-row{margin-top:2px}
+    #screen-game .hints{margin-top:10px}
+    #screen-game .hint-area{margin-top:6px}
+    #screen-game .points-line{margin-top:8px}
+    #screen-game .guess-block{margin-top:10px}
+    #screen-game .choices{grid-template-columns:1fr 1fr}
+    #screen-game .choice{padding:10px 12px}
+    #screen-game .answer{margin-top:10px; padding:12px}
+    #screen-game .game-foot{margin-top:12px}
+    /* Once a frame is showing, the slider is redundant - the timestamp box
+       stays for extra peeks, and the jump pills keep the peeks count. */
+    #screen-game:has(#frameImg:not([hidden])) .scrub{display:none}
+    /* Once the round is answered, the timestamp and hint controls are dead. */
+    #screen-game:has(#answerPanel:not([hidden])) .peek-row,
+    #screen-game:has(#answerPanel:not([hidden])) .quick-row,
+    #screen-game:has(#answerPanel:not([hidden])) .hints,
+    #screen-game:has(#answerPanel:not([hidden])) .hint-area,
+    #screen-game:has(#answerPanel:not([hidden])) .points-line{display:none}
+  }
+
   /* Results */
   .big-score{font-size:52px; font-weight:800; letter-spacing:-.02em; margin:8px 0 4px; font-variant-numeric:tabular-nums}
   .result-rank{font-size:18px; font-weight:700; margin:0 0 4px}
