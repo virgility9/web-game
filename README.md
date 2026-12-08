@@ -6,7 +6,7 @@ appears. Guess the movie.
 ## Play
 
 1. Pick a **genre** (Action, Sci-Fi, Animation, Horror, Comedy, Drama, Fantasy,
-   Thriller) or a **studio** (Pixar, Studio Ghibli, Marvel, Disney, DreamWorks,
+   Thriller) or a **studio** (Pixar, Studio Ghibli, Marvel Animation, MCU, Disney, DreamWorks,
    A24, Warner Bros).
 2. Type a timestamp like `00:42:17` (or `42:17`, or `1hr 30min`), drag the slider, or jump to
    Early / Middle / Late. The game deals a film with a still near that moment
